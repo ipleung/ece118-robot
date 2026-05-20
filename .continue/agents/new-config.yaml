@@ -1,0 +1,86 @@
+name: Default Config
+version: 1.0.0
+schema: v1
+models:
+  # --------------------------------------
+  # LOCAL OLLAMA MODELS (LLMs)
+  # --------------------------------------
+  - name: Qwen3.5 9B
+    provider: ollama
+    model: qwen3.5:9b
+    apiBase: http://localhost:11434
+    roles:
+      - chat
+      - edit
+      - apply
+      - embed
+    defaultCompletionOptions:
+      temperature: 0.7
+      contextLength: 32768
+    extraBodyProperties:
+      think: false
+      
+  # 🌟 NEW GEMMA ENTRY (Recommended placement)
+  - name: Gemma Model
+    provider: ollama
+    # IMPORTANT: Replace 'gemma:7b' with the exact model tag you successfully pulled.
+    # Options include 'gemma:2b', 'gemma:7b', etc.
+    model: gemma4:e4b
+    apiBase: http://localhost:11434
+    roles:
+      - chat
+      - autocomplete # Gemma is excellent for autocomplete
+      - edit
+      - embed
+    defaultCompletionOptions:
+      temperature: 0.7
+      contextLength: 32768
+    extraBodyProperties:
+      think: false
+      
+  - name: Qwen2.5 Coder 1.5B
+    provider: ollama
+    model: qwen2.5-coder:1.5b
+    apiBase: http://localhost:11434
+    roles:
+      - autocomplete
+    autocompleteOptions:
+      debounceDelay: 300
+      maxPromptTokens: 1024
+      multilineCompletions: true
+  
+  - name: Autodetect
+    provider: ollama
+    model: AUTODETECT
+  
+  # --------------------------------------
+  # CLOUD PROVIDERS (APIs)
+  # --------------------------------------
+  - name: Gemini 3.1 Pro
+    provider: gemini
+    model: gemini-3.1-pro-preview
+    apiKey: AIzaSyC4-2N3CPq_DDROY4nY611zRquVKhtB2YM
+  - name: Gemini 3 Flash
+    provider: gemini
+    model: gemini-3-flash-preview
+    apiKey: AIzaSyC4-2N3CPq_DDROY4nY611zRquVKhtB2YM
+  - name: Gemini 3.1 Flash Lite
+    provider: gemini
+    model: gemini-3.1-flash-lite-preview
+    apiKey: AIzaSyC4-2N3CPq_DDROY4nY611zRquVKhtB2YM
+    
+context:
+  - provider: code
+  - provider: docs
+  - provider: diff
+  - provider: terminal
+  - provider: problems
+  - provider: folder
+  - provider: codebase
+  
+prompts:
+  - name: refactor
+    description: Refactor for readability
+    prompt: |
+      Refactor this code for better readability and performance. 
+      Explain the changes you made clearly.
