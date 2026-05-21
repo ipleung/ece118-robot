@@ -14,6 +14,7 @@
                 <sourceRootElem>../../include</sourceRootElem>
                 <sourceRootElem>../../src</sourceRootElem>
                 <sourceRootElem>../../ece118-library/bootloader</sourceRootElem>
+                <sourceRootElem>/Users/shyam/ece118-robot/ece118-library/templates</sourceRootElem>
             </sourceRootList>
             <confList>
                 <confElem>

@@ -79,7 +79,7 @@ static const char *EventNames[] __attribute__((unused)) = {
 
 /****************************************************************************/
 // This are the name of the Event checking function header file.
-//#define EVENT_CHECK_HEADER "TemplateEventChecker.h"
+#define EVENT_CHECK_HEADER "TemplateEventChecker.h"
 
 /****************************************************************************/
 // This is the list of event checking functions
