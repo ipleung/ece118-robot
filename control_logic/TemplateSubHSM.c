@@ -31,6 +31,7 @@
 #include "ES_Framework.h"
 #include "BOARD.h"
 #include "TemplateHSM.h"
+// sub state machines
 #include "TemplateSubHSM.h"
 
 /*******************************************************************************

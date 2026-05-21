@@ -1,4 +1,4 @@
-#include "TemplateEventChecker.h"
+#include "MainEventChecker.h"
 
 /*
  * Stub event checker. The framework requires at least one event-

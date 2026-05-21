@@ -2,6 +2,7 @@
 #define Drive_H
 
 #include "ES_Configure.h"
+#include <stdint.h>
 
 #define DRIVE_MAX_SPEED 1000
 

@@ -1,10 +1,20 @@
+# .clangd file content
+
+# 1. Tell clangd where to find your included headers and local directories
+Includes:
+  # Local Project Includes
+  - ${version_root}/include
+  - ${version_root}/src
+  - ${version_root}/ece118-library/include
+  - ${version_root}/ece118-library/src
+  
+  # Vendor/External Includes
+  - /Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.7.200/xc32/include
+
+# 2. (Optional, but often helpful) Provide the build flags
 CompileFlags:
   Add:
-    - -I${version_root}/include
-    - -I${version_root}/src
-    - -I${version_root}/ece118-library/include
-    - -I${version_root}/ece118-library/src
-    - -I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.7.200/xc32/include
+    # Target/Architecture Flags
     - -target
     - mipsel-none-elf
     - -mcpu=mips32r2
