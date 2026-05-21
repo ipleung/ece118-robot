@@ -1,62 +1,5 @@
 [
   {
-    "file": "ES_KeyboardInput.c",
-    "arguments": [
-      "gcc",
-      "-D__LANGUAGE_C__",
-      "-D__STDC_HOSTED__=0",
-      "-nostdinc",
-      "-nostdinc++",
-      "-nobuiltininc",
-      "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
-      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
-      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
-    ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
-    "output": "ES_KeyboardInput.c.o"
-  },
-  {
-    "file": "serial.c",
-    "arguments": [
-      "gcc",
-      "-D__LANGUAGE_C__",
-      "-D__STDC_HOSTED__=0",
-      "-nostdinc",
-      "-nostdinc++",
-      "-nobuiltininc",
-      "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
-      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
-      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
-    ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
-    "output": "serial.c.o"
-  },
-  {
-    "file": "ES_Framework.c",
-    "arguments": [
-      "gcc",
-      "-D__LANGUAGE_C__",
-      "-D__STDC_HOSTED__=0",
-      "-nostdinc",
-      "-nostdinc++",
-      "-nobuiltininc",
-      "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
-      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
-      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
-    ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
-    "output": "ES_Framework.c.o"
-  },
-  {
     "file": "timers.c",
     "arguments": [
       "gcc",
@@ -66,17 +9,20 @@
       "-nostdinc++",
       "-nobuiltininc",
       "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
       "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
       "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
     ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
     "output": "timers.c.o"
   },
   {
-    "file": "ES_CheckEvents.c",
+    "file": "ES_Timers.c",
     "arguments": [
       "gcc",
       "-D__LANGUAGE_C__",
@@ -85,128 +31,17 @@
       "-nostdinc++",
       "-nobuiltininc",
       "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
       "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
       "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
     ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
-    "output": "ES_CheckEvents.c.o"
-  },
-  {
-    "file": "BOARD.c",
-    "arguments": [
-      "gcc",
-      "-D__LANGUAGE_C__",
-      "-D__STDC_HOSTED__=0",
-      "-nostdinc",
-      "-nostdinc++",
-      "-nobuiltininc",
-      "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
-      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
-      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
-    ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
-    "output": "BOARD.c.o"
-  },
-  {
-    "file": "ES_Queue.c",
-    "arguments": [
-      "gcc",
-      "-D__LANGUAGE_C__",
-      "-D__STDC_HOSTED__=0",
-      "-nostdinc",
-      "-nostdinc++",
-      "-nobuiltininc",
-      "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
-      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
-      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
-    ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
-    "output": "ES_Queue.c.o"
-  },
-  {
-    "file": "roach.c",
-    "arguments": [
-      "gcc",
-      "-D__LANGUAGE_C__",
-      "-D__STDC_HOSTED__=0",
-      "-nostdinc",
-      "-nostdinc++",
-      "-nobuiltininc",
-      "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
-      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
-      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
-    ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
-    "output": "roach.c.o"
-  },
-  {
-    "file": "IO_Ports.c",
-    "arguments": [
-      "gcc",
-      "-D__LANGUAGE_C__",
-      "-D__STDC_HOSTED__=0",
-      "-nostdinc",
-      "-nostdinc++",
-      "-nobuiltininc",
-      "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
-      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
-      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
-    ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
-    "output": "IO_Ports.c.o"
-  },
-  {
-    "file": "main.c",
-    "arguments": [
-      "gcc",
-      "-D__LANGUAGE_C__",
-      "-D__STDC_HOSTED__=0",
-      "-nostdinc",
-      "-nostdinc++",
-      "-nobuiltininc",
-      "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
-      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
-      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
-    ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/src",
-    "output": "main.c.o"
-  },
-  {
-    "file": "BiMotortest_part4.c",
-    "arguments": [
-      "gcc",
-      "-D__LANGUAGE_C__",
-      "-D__STDC_HOSTED__=0",
-      "-nostdinc",
-      "-nostdinc++",
-      "-nobuiltininc",
-      "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
-      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
-      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
-    ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/src",
-    "output": "BiMotortest_part4.c.o"
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+    "output": "ES_Timers.c.o"
   },
   {
     "file": "pwm.c",
@@ -218,13 +53,16 @@
       "-nostdinc++",
       "-nobuiltininc",
       "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
       "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
       "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
     ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
     "output": "pwm.c.o"
   },
   {
@@ -237,14 +75,281 @@
       "-nostdinc++",
       "-nobuiltininc",
       "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
       "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
       "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
     ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
     "output": "ES_TattleTale.c.o"
+  },
+  {
+    "file": "ES_Queue.c",
+    "arguments": [
+      "gcc",
+      "-D__LANGUAGE_C__",
+      "-D__STDC_HOSTED__=0",
+      "-nostdinc",
+      "-nostdinc++",
+      "-nobuiltininc",
+      "-D__32MX320F128H__",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
+      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
+    ],
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+    "output": "ES_Queue.c.o"
+  },
+  {
+    "file": "ES_KeyboardInput.c",
+    "arguments": [
+      "gcc",
+      "-D__LANGUAGE_C__",
+      "-D__STDC_HOSTED__=0",
+      "-nostdinc",
+      "-nostdinc++",
+      "-nobuiltininc",
+      "-D__32MX320F128H__",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
+      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
+    ],
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+    "output": "ES_KeyboardInput.c.o"
+  },
+  {
+    "file": "serial.c",
+    "arguments": [
+      "gcc",
+      "-D__LANGUAGE_C__",
+      "-D__STDC_HOSTED__=0",
+      "-nostdinc",
+      "-nostdinc++",
+      "-nobuiltininc",
+      "-D__32MX320F128H__",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
+      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
+    ],
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+    "output": "serial.c.o"
+  },
+  {
+    "file": "ES_PostList.c",
+    "arguments": [
+      "gcc",
+      "-D__LANGUAGE_C__",
+      "-D__STDC_HOSTED__=0",
+      "-nostdinc",
+      "-nostdinc++",
+      "-nobuiltininc",
+      "-D__32MX320F128H__",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
+      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
+    ],
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+    "output": "ES_PostList.c.o"
+  },
+  {
+    "file": "MainEventChecker.c",
+    "arguments": [
+      "gcc",
+      "-D__LANGUAGE_C__",
+      "-D__STDC_HOSTED__=0",
+      "-nostdinc",
+      "-nostdinc++",
+      "-nobuiltininc",
+      "-D__32MX320F128H__",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
+      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
+    ],
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/src",
+    "output": "MainEventChecker.c.o"
+  },
+  {
+    "file": "Drive.c",
+    "arguments": [
+      "gcc",
+      "-D__LANGUAGE_C__",
+      "-D__STDC_HOSTED__=0",
+      "-nostdinc",
+      "-nostdinc++",
+      "-nobuiltininc",
+      "-D__32MX320F128H__",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
+      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
+    ],
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/src",
+    "output": "Drive.c.o"
+  },
+  {
+    "file": "TapeService.c",
+    "arguments": [
+      "gcc",
+      "-D__LANGUAGE_C__",
+      "-D__STDC_HOSTED__=0",
+      "-nostdinc",
+      "-nostdinc++",
+      "-nobuiltininc",
+      "-D__32MX320F128H__",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
+      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
+    ],
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/src",
+    "output": "TapeService.c.o"
+  },
+  {
+    "file": "BOARD.c",
+    "arguments": [
+      "gcc",
+      "-D__LANGUAGE_C__",
+      "-D__STDC_HOSTED__=0",
+      "-nostdinc",
+      "-nostdinc++",
+      "-nobuiltininc",
+      "-D__32MX320F128H__",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
+      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
+    ],
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+    "output": "BOARD.c.o"
+  },
+  {
+    "file": "ES_CheckEvents.c",
+    "arguments": [
+      "gcc",
+      "-D__LANGUAGE_C__",
+      "-D__STDC_HOSTED__=0",
+      "-nostdinc",
+      "-nostdinc++",
+      "-nobuiltininc",
+      "-D__32MX320F128H__",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
+      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
+    ],
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+    "output": "ES_CheckEvents.c.o"
+  },
+  {
+    "file": "IO_Ports.c",
+    "arguments": [
+      "gcc",
+      "-D__LANGUAGE_C__",
+      "-D__STDC_HOSTED__=0",
+      "-nostdinc",
+      "-nostdinc++",
+      "-nobuiltininc",
+      "-D__32MX320F128H__",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
+      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
+    ],
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+    "output": "IO_Ports.c.o"
+  },
+  {
+    "file": "AD.c",
+    "arguments": [
+      "gcc",
+      "-D__LANGUAGE_C__",
+      "-D__STDC_HOSTED__=0",
+      "-nostdinc",
+      "-nostdinc++",
+      "-nobuiltininc",
+      "-D__32MX320F128H__",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
+      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
+    ],
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+    "output": "AD.c.o"
+  },
+  {
+    "file": "ES_Framework.c",
+    "arguments": [
+      "gcc",
+      "-D__LANGUAGE_C__",
+      "-D__STDC_HOSTED__=0",
+      "-nostdinc",
+      "-nostdinc++",
+      "-nobuiltininc",
+      "-D__32MX320F128H__",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
+      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
+      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
+    ],
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
+    "output": "ES_Framework.c.o"
   },
   {
     "file": "RC_Servo.c",
@@ -256,13 +361,16 @@
       "-nostdinc++",
       "-nobuiltininc",
       "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
       "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
       "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
     ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
     "output": "RC_Servo.c.o"
   },
   {
@@ -275,17 +383,20 @@
       "-nostdinc++",
       "-nobuiltininc",
       "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
       "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
       "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
     ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
     "output": "LED.c.o"
   },
   {
-    "file": "AD.c",
+    "file": "main.c",
     "arguments": [
       "gcc",
       "-D__LANGUAGE_C__",
@@ -294,70 +405,16 @@
       "-nostdinc++",
       "-nobuiltininc",
       "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/include",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/src",
+      "-I/Users/user0/MPLABXProjects/ece118-robot/ece118-library/src",
       "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
       "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
       "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
     ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
-    "output": "AD.c.o"
-  },
-  {
-    "file": "ES_PostList.c",
-    "arguments": [
-      "gcc",
-      "-D__LANGUAGE_C__",
-      "-D__STDC_HOSTED__=0",
-      "-nostdinc",
-      "-nostdinc++",
-      "-nobuiltininc",
-      "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
-      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
-      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
-    ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
-    "output": "ES_PostList.c.o"
-  },
-  {
-    "file": "ES_Timers.c",
-    "arguments": [
-      "gcc",
-      "-D__LANGUAGE_C__",
-      "-D__STDC_HOSTED__=0",
-      "-nostdinc",
-      "-nostdinc++",
-      "-nobuiltininc",
-      "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
-      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
-      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
-    ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/src",
-    "output": "ES_Timers.c.o"
-  },
-  {
-    "file": "Stepper.c",
-    "arguments": [
-      "gcc",
-      "-D__LANGUAGE_C__",
-      "-D__STDC_HOSTED__=0",
-      "-nostdinc",
-      "-nostdinc++",
-      "-nobuiltininc",
-      "-D__32MX320F128H__",
-      "-I/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/ece118-library/include",
-      "-I/Applications/microchip/mplabx/v6.30/packs/Microchip/PIC32MX_DFP/1.6.369/include",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/pic32m-libs",
-      "-I/Applications/microchip/xc32/v5.10/pic32m/include/musl",
-      "-I/Applications/microchip/xc32/v5.10/lib/gcc/pic32m/13.2.1/include"
-    ],
-    "directory": "/Users/user0/Documents/Classes/ECE_118/lab3/ece118_lab3/src",
-    "output": "Stepper.c.o"
+    "directory": "/Users/user0/MPLABXProjects/ece118-robot/src",
+    "output": "main.c.o"
   }
 ]
