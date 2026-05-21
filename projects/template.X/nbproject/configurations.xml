@@ -4,7 +4,12 @@
     <logicalFolder name="HeaderFiles"
                    displayName="Header Files"
                    projectFiles="true">
-      <logicalFolder name="f1" displayName="ControlHSM" projectFiles="true">
+      <logicalFolder name="include" displayName="control_logic" projectFiles="true">
+        <itemPath>../../control_logic/include/GotoSideWall.h</itemPath>
+        <itemPath>../../control_logic/include/AvoidObstacle.h</itemPath>
+        <itemPath>../../control_logic/include/FollowSideWall.h</itemPath>
+        <itemPath>../../control_logic/include/FindStart.h</itemPath>
+        <itemPath>../../control_logic/include/FindEnd.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f2" displayName="ES_Framework" projectFiles="true">
         <itemPath>../../ece118-library/include/ES_CheckEvents.h</itemPath>
@@ -65,8 +70,6 @@
     <logicalFolder name="SourceFiles"
                    displayName="Source Files"
                    projectFiles="true">
-      <logicalFolder name="f2" displayName="ControlHSM" projectFiles="true">
-      </logicalFolder>
       <logicalFolder name="f4" displayName="ES_Framework" projectFiles="true">
         <itemPath>../../ece118-library/src/ES_CheckEvents.c</itemPath>
         <itemPath>../../ece118-library/src/ES_Framework.c</itemPath>
@@ -90,6 +93,13 @@
       <logicalFolder name="f3" displayName="Services" projectFiles="true">
         <itemPath>../../src/TapeService.c</itemPath>
       </logicalFolder>
+      <logicalFolder name="src" displayName="src" projectFiles="true">
+        <itemPath>../../control_logic/src/FindEnd.c</itemPath>
+        <itemPath>../../control_logic/src/FindStart.c</itemPath>
+        <itemPath>../../control_logic/src/GotoSideWall.c</itemPath>
+        <itemPath>../../control_logic/src/AvoidObstacle.c</itemPath>
+        <itemPath>../../control_logic/src/FollowSideWall.c</itemPath>
+      </logicalFolder>
       <itemPath>../../src/main.c</itemPath>
       <itemPath>../../src/MainEventChecker.c</itemPath>
     </logicalFolder>
@@ -101,6 +111,8 @@
     <Elem>../../src</Elem>
     <Elem>../../ece118-library/bootloader</Elem>
     <Elem>/Users/shyam/ece118-robot/ece118-library/templates</Elem>
+    <Elem>../../control_logic/include</Elem>
+    <Elem>../../control_logic/src</Elem>
   </sourceRootList>
   <projectmakefile>Makefile</projectmakefile>
   <confs>

@@ -15,6 +15,8 @@
                 <sourceRootElem>../../src</sourceRootElem>
                 <sourceRootElem>../../ece118-library/bootloader</sourceRootElem>
                 <sourceRootElem>/Users/shyam/ece118-robot/ece118-library/templates</sourceRootElem>
+                <sourceRootElem>../../control_logic/include</sourceRootElem>
+                <sourceRootElem>../../control_logic/src</sourceRootElem>
             </sourceRootList>
             <confList>
                 <confElem>

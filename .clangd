@@ -1,7 +1,7 @@
 # .clangd file content
 
 # 1. Tell clangd where to find your included headers and local directories
-Includes:
+IncludeDirs:
   # Local Project Includes
   - ${version_root}/include
   - ${version_root}/src
