@@ -1,5 +1,5 @@
-#ifndef FINDEND_TEMPLATE_H
-#define FINDEND_TEMPLATE_H
+#ifndef FINDEND_H
+#define FINDEND_H
 
 #include "ES_Configure.h"
 #include "ES_Framework.h"

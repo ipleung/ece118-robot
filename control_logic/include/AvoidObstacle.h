@@ -1,5 +1,5 @@
-#ifndef AVOIDOBSTACLE_TEMPLATE_H
-#define AVOIDOBSTACLE_TEMPLATE_H
+#ifndef AVOIDOBSTACLE_H
+#define AVOIDOBSTACLE_H
 
 #include "ES_Configure.h"
 #include "ES_Framework.h"

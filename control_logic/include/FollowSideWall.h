@@ -1,5 +1,5 @@
-#ifndef FOLLOWSIDEWALL_TEMPLATE_H
-#define FOLLOWSIDEWALL_TEMPLATE_H
+#ifndef FOLLOWSIDEWALL_H
+#define FOLLOWSIDEWALL_H
 
 #include "ES_Configure.h"
 #include "ES_Framework.h"
@@ -10,4 +10,4 @@
 uint8_t InitFollowSideWall(void);
 ES_Event RunFollowSideWall(ES_Event ThisEvent);
 
-#endif /* FOLLOWSIDEWALL_TEMPLATE_H */
+#endif /* FOLLOWSIDEWALL_H */

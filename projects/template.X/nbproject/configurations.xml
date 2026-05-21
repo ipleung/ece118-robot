@@ -4,7 +4,7 @@
     <logicalFolder name="HeaderFiles"
                    displayName="Header Files"
                    projectFiles="true">
-      <logicalFolder name="include" displayName="control_logic" projectFiles="true">
+      <logicalFolder name="include" displayName="Control_Logic" projectFiles="true">
         <itemPath>../../control_logic/include/GotoSideWall.h</itemPath>
         <itemPath>../../control_logic/include/AvoidObstacle.h</itemPath>
         <itemPath>../../control_logic/include/FollowSideWall.h</itemPath>
@@ -15,7 +15,6 @@
         <itemPath>../../ece118-library/include/ES_CheckEvents.h</itemPath>
         <itemPath>../../include/ES_Configure.h</itemPath>
         <itemPath>../../ece118-library/include/ES_Events.h</itemPath>
-        <itemPath>../../ece118-library/include/ES_Framework.h</itemPath>
         <itemPath>../../ece118-library/include/ES_General.h</itemPath>
         <itemPath>../../ece118-library/include/ES_KeyboardInput.h</itemPath>
         <itemPath>../../ece118-library/include/ES_LookupTables.h</itemPath>
@@ -26,6 +25,7 @@
         <itemPath>../../ece118-library/include/ES_ServiceHeaders.h</itemPath>
         <itemPath>../../ece118-library/include/ES_TattleTale.h</itemPath>
         <itemPath>../../ece118-library/include/ES_Timers.h</itemPath>
+        <itemPath>../../include/ES_Framework.h</itemPath>
       </logicalFolder>
       <logicalFolder name="f3" displayName="Library" projectFiles="true">
         <itemPath>../../ece118-library/include/AD.h</itemPath>
@@ -70,6 +70,13 @@
     <logicalFolder name="SourceFiles"
                    displayName="Source Files"
                    projectFiles="true">
+      <logicalFolder name="src" displayName="Control_Logic" projectFiles="true">
+        <itemPath>../../control_logic/src/FindEnd.c</itemPath>
+        <itemPath>../../control_logic/src/FindStart.c</itemPath>
+        <itemPath>../../control_logic/src/GotoSideWall.c</itemPath>
+        <itemPath>../../control_logic/src/AvoidObstacle.c</itemPath>
+        <itemPath>../../control_logic/src/FollowSideWall.c</itemPath>
+      </logicalFolder>
       <logicalFolder name="f4" displayName="ES_Framework" projectFiles="true">
         <itemPath>../../ece118-library/src/ES_CheckEvents.c</itemPath>
         <itemPath>../../ece118-library/src/ES_Framework.c</itemPath>
@@ -92,13 +99,6 @@
       </logicalFolder>
       <logicalFolder name="f3" displayName="Services" projectFiles="true">
         <itemPath>../../src/TapeService.c</itemPath>
-      </logicalFolder>
-      <logicalFolder name="src" displayName="src" projectFiles="true">
-        <itemPath>../../control_logic/src/FindEnd.c</itemPath>
-        <itemPath>../../control_logic/src/FindStart.c</itemPath>
-        <itemPath>../../control_logic/src/GotoSideWall.c</itemPath>
-        <itemPath>../../control_logic/src/AvoidObstacle.c</itemPath>
-        <itemPath>../../control_logic/src/FollowSideWall.c</itemPath>
       </logicalFolder>
       <itemPath>../../src/main.c</itemPath>
       <itemPath>../../src/MainEventChecker.c</itemPath>

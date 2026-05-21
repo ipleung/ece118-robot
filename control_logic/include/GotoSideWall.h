@@ -1,5 +1,5 @@
-#ifndef GOTOSIDEWALL_TEMPLATE_H
-#define GOTOSIDEWALL_TEMPLATE_H
+#ifndef GOTOSIDEWALL_H
+#define GOTOSIDEWALL_H
 
 #include "ES_Configure.h"
 #include "ES_Framework.h"
@@ -10,4 +10,4 @@
 uint8_t InitGotoSideWall(void);
 ES_Event RunGotoSideWall(ES_Event ThisEvent);
 
-#endif /* GOTOSIDEWALL_TEMPLATE_H */
+#endif /* GOTOSIDEWALL_H */

@@ -6,14 +6,28 @@
  * Template file for AvoidObstacle SubState Machine.
  */
 
-#include "AvoidObstacle.h"
+/*******************************************************************************
+ * MODULE #INCLUDE                                                             *
+ ******************************************************************************/
+
+#include "ES_Configure.h"
 #include "ES_Framework.h"
-// Include necessary headers for specific functionalities
+#include "BOARD.h"
+#include "AvoidObstacle.h"
+#include "TemplateSubHSM.h"
 
 /*****************************************************************************************
  * MODULE #DEFINES                                                                        *
  ************************************************************************************/
-// Define state enums and global variables here if needed
+typedef enum {
+    InitPSubState,
+    SubFirstState,
+} AvoidObstacleState_t;
+
+static const char *StateNames[] = {
+	"InitPSubState",
+	"SubFirstState",
+};
 
 /*****************************************************************************************
  * PRIVATE FUNCTION PROTOTYPES                                                          *
@@ -21,7 +35,7 @@
 // Prototypes for private functions related to AvoidObstacle
 
 // Initial state/variable declarations
-static AvoidObstacleState_t CurrentState = AvoidObstacleInitState; // Example state variable
+static AvoidObstacleState_t CurrentState = InitPSubState; // Example state variable
 static uint8_t MyPriority;
 
 
@@ -35,8 +49,14 @@ static uint8_t MyPriority;
  */
 uint8_t InitAvoidObstacle(void)
 {
-    // Implementation similar to InitTemplateSubHSM
-    return TRUE;
+    ES_Event returnEvent;
+
+    CurrentState = InitPSubState;
+    returnEvent = RunTemplateSubHSM(INIT_EVENT);
+    if (returnEvent.EventType == ES_NO_EVENT) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
 /**

@@ -1,5 +1,5 @@
-#ifndef FINDSTART_TEMPLATE_H
-#define FINDSTART_TEMPLATE_H
+#ifndef FINDSTART_H
+#define FINDSTART_H
 
 #include "ES_Configure.h"
 #include "ES_Framework.h"
