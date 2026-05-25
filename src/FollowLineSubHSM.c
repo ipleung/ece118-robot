@@ -1,7 +1,7 @@
 /*
  * File: FollowLineSubHSM.c
- * Author: J. Edward Carryer
- * Modified: Gabriel H Elkaim
+ *
+ * Stub. Fill in when implementing wall-follow / side-line tracking.
  */
 
 #include "ES_Configure.h"
@@ -16,12 +16,11 @@ typedef enum {
 } FollowLineSubHSMState_t;
 
 static const char *StateNames[] = {
-	"InitPSubState",
-	"SubFirstState",
+    "InitPSubState",
+    "SubFirstState",
 };
 
 static FollowLineSubHSMState_t CurrentState = InitPSubState;
-static uint8_t MyPriority;
 
 uint8_t InitFollowLineSubHSM(void)
 {
@@ -43,8 +42,7 @@ ES_Event RunFollowLineSubHSM(ES_Event ThisEvent)
 
     switch (CurrentState) {
     case InitPSubState:
-        if (ThisEvent.EventType == ES_INIT)
-        {
+        if (ThisEvent.EventType == ES_INIT) {
             nextState = SubFirstState;
             makeTransition = TRUE;
             ThisEvent.EventType = ES_NO_EVENT;
@@ -52,13 +50,8 @@ ES_Event RunFollowLineSubHSM(ES_Event ThisEvent)
         break;
 
     case SubFirstState:
-        switch (ThisEvent.EventType) {
-        case ES_NO_EVENT:
-        default:
-            break;
-        }
         break;
-        
+
     default:
         break;
     }

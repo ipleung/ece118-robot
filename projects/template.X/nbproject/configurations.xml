@@ -4,34 +4,43 @@
     <logicalFolder name="HeaderFiles"
                    displayName="Header Files"
                    projectFiles="true">
-      <logicalFolder name="include" displayName="include" projectFiles="true">
-      </logicalFolder>
       <itemPath>../../include/TapeService.h</itemPath>
+      <itemPath>../../ece118-library/include/AD.h</itemPath>
+      <itemPath>../../ece118-library/include/BOARD.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_CheckEvents.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_Events.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_Framework.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_General.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_KeyboardInput.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_LookupTables.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_Port.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_PostList.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_PriorTables.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_Queue.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_ServiceHeaders.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_TattleTale.h</itemPath>
+      <itemPath>../../ece118-library/include/ES_Timers.h</itemPath>
+      <itemPath>../../ece118-library/include/IO_Ports.h</itemPath>
+      <itemPath>../../ece118-library/include/LED.h</itemPath>
+      <itemPath>../../ece118-library/include/pwm.h</itemPath>
+      <itemPath>../../ece118-library/include/RC_Servo.h</itemPath>
+      <itemPath>../../ece118-library/include/roach.h</itemPath>
+      <itemPath>../../ece118-library/include/serial.h</itemPath>
+      <itemPath>../../ece118-library/include/timers.h</itemPath>
       <itemPath>../../include/ES_Configure.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/include/Drive.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/pwm.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/AD.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/BOARD.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_CheckEvents.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_Events.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_Framework.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_General.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_KeyboardInput.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_LookupTables.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_Port.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_PostList.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_PriorTables.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_Queue.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_ServiceHeaders.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_TattleTale.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/ES_Timers.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/IO_Ports.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/LED.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/RC_Servo.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/roach.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/serial.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/include/timers.h</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/templates/TemplateEventChecker.h</itemPath>
+      <itemPath>../../include/HbridgeService.h</itemPath>
+      <itemPath>../../include/Stepper.h</itemPath>
+      <itemPath>../../include/Stepper_DRV8811.h</itemPath>
+      <itemPath>../../include/TemplateSubHSM.h</itemPath>
+      <itemPath>../../ece118-library/include/TemplateEventChecker.h</itemPath>
+      <itemPath>../../include/Drive.h</itemPath>
+      <itemPath>../../include/AutoRobotHSM.h</itemPath>
+      <itemPath>../../include/FindBackEdgeSubHSM.h</itemPath>
+      <itemPath>../../include/FindFrontEdgeSubHSM.h</itemPath>
+      <itemPath>../../include/FindGoalSubHSM.h</itemPath>
+      <itemPath>../../include/FirstStartSubHSM.h</itemPath>
+      <itemPath>../../include/FollowAvoidObjectSubHSM.h</itemPath>
+      <itemPath>../../include/FollowLineSubHSM.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -61,30 +70,41 @@
                    projectFiles="true">
       <itemPath>../../src/main.c</itemPath>
       <itemPath>../../src/TapeService.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/src/Drive.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/AD.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/BOARD.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/ES_CheckEvents.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/ES_Framework.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/ES_KeyboardInput.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/ES_PostList.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/ES_Queue.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/ES_TattleTale.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/ES_Timers.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/IO_Ports.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/LED.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/pwm.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/RC_Servo.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/roach.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/serial.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/src/timers.c</itemPath>
-      <itemPath>/Users/shyam/ece118-robot/ece118-library/templates/TemplateEventChecker.c</itemPath>
+      <itemPath>../../ece118-library/src/AD.c</itemPath>
+      <itemPath>../../ece118-library/src/BOARD.c</itemPath>
+      <itemPath>../../ece118-library/src/ES_CheckEvents.c</itemPath>
+      <itemPath>../../ece118-library/src/ES_Framework.c</itemPath>
+      <itemPath>../../ece118-library/src/ES_KeyboardInput.c</itemPath>
+      <itemPath>../../ece118-library/src/ES_PostList.c</itemPath>
+      <itemPath>../../ece118-library/src/ES_Queue.c</itemPath>
+      <itemPath>../../ece118-library/src/ES_TattleTale.c</itemPath>
+      <itemPath>../../ece118-library/src/ES_Timers.c</itemPath>
+      <itemPath>../../ece118-library/src/IO_Ports.c</itemPath>
+      <itemPath>../../ece118-library/src/LED.c</itemPath>
+      <itemPath>../../ece118-library/src/pwm.c</itemPath>
+      <itemPath>../../ece118-library/src/RC_Servo.c</itemPath>
+      <itemPath>../../ece118-library/src/roach.c</itemPath>
+      <itemPath>../../ece118-library/src/serial.c</itemPath>
+      <itemPath>../../ece118-library/src/timers.c</itemPath>
+      <itemPath>../../ece118-library/include/TemplateEventChecker.c</itemPath>
+      <itemPath>../../src/Drive.c</itemPath>
+      <itemPath>../../src/AutoRobotHSM.c</itemPath>
+      <itemPath>../../src/FindFrontEdgeSubHSM.c</itemPath>
+      <itemPath>../../src/FirstStartSubHSM.c</itemPath>
+      <itemPath>../../src/FollowAvoidObjectSubHSM.c</itemPath>
+      <itemPath>../../src/FollowLineSubHSM.c</itemPath>
+      <itemPath>../../src/HbridgeService.c</itemPath>
+      <itemPath>../../src/Stepper.c</itemPath>
+      <itemPath>../../src/TemplateSubHSM.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
+    <Elem>../../ece118-library/include</Elem>
+    <Elem>../../ece118-library/src</Elem>
     <Elem>../../include</Elem>
     <Elem>../../src</Elem>
-    <Elem>/Users/shyam/ece118-robot/ece118-library</Elem>
+    <Elem>../../ece118-library/bootloader</Elem>
+    <Elem>/Users/shyam/ece118-robot/ece118-library/templates</Elem>
   </sourceRootList>
   <projectmakefile>Makefile</projectmakefile>
   <confs>
@@ -146,7 +166,7 @@
         <property key="exclude-floating-point" value="false"/>
         <property key="expand-pragma-config" value="false"/>
         <property key="extra-include-directories"
-                  value="../../ece118-library/include;../../include;../../src;../../ece118-library/templates"/>
+                  value="../../ece118-library/include;../../src;../../include;../../ece118-library/src"/>
         <property key="generate-16-bit-code" value="false"/>
         <property key="generate-micro-compressed-code" value="false"/>
         <property key="isolate-each-function" value="true"/>

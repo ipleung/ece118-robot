@@ -1,16 +1,10 @@
-/*
- * File: FollowAvoidObjectSubHSM.h
- * Author: J. Edward Carryer
- * Modified: Gabriel H Elkaim and Soja-Marie Morgens
- */
-
-#ifndef SUB_FOLLOWAVOIDOBJECT_HSM_H
-#define SUB_FOLLOWAVOIDOBJECT_HSM_H
+#ifndef FOLLOWAVOIDOBJECTSUBHSM_H
+#define FOLLOWAVOIDOBJECTSUBHSM_H
 
 #include "ES_Configure.h"
-#include "ES_Framework.h"
+#include "ES_Events.h"
 
-uint8_t InitFollowAvoidObjectSubHSM(void);
+uint8_t  InitFollowAvoidObjectSubHSM(void);
 ES_Event RunFollowAvoidObjectSubHSM(ES_Event ThisEvent);
 
-#endif
+#endif /* FOLLOWAVOIDOBJECTSUBHSM_H */

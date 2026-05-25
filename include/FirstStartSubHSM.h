@@ -1,14 +1,10 @@
-/*
- * File: FirstStartSubHSM.h
- */
-
-#ifndef SUB_FIRSTSTART_HSM_H
-#define SUB_FIRSTSTART_HSM_H
+#ifndef FIRSTSTARTSUBHSM_H
+#define FIRSTSTARTSUBHSM_H
 
 #include "ES_Configure.h"
-#include "ES_Framework.h"
+#include "ES_Events.h"
 
-uint8_t InitFirstStartSubHSM(void);
+uint8_t  InitFirstStartSubHSM(void);
 ES_Event RunFirstStartSubHSM(ES_Event ThisEvent);
 
-#endif
+#endif /* FIRSTSTARTSUBHSM_H */

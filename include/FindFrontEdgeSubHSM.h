@@ -1,14 +1,10 @@
-/*
- * File: FindFrontEdgeSubHSM.h
- */
-
-#ifndef SUB_FINDFRONTEDGE_HSM_H
-#define SUB_FINDFRONTEDGE_HSM_H
+#ifndef FINDFRONTEDGESUBHSM_H
+#define FINDFRONTEDGESUBHSM_H
 
 #include "ES_Configure.h"
-#include "ES_Framework.h"
+#include "ES_Events.h"
 
-uint8_t InitFindFrontEdgeSubHSM(void);
+uint8_t  InitFindFrontEdgeSubHSM(void);
 ES_Event RunFindFrontEdgeSubHSM(ES_Event ThisEvent);
 
 #endif

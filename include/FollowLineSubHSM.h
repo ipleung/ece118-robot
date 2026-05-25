@@ -1,14 +1,10 @@
-/*
- * File: FollowLineSubHSM.h
- */
-
-#ifndef SUB_FOLLOWLINE_HSM_H
-#define SUB_FOLLOWLINE_HSM_H
+#ifndef FOLLOWLINESUBHSM_H
+#define FOLLOWLINESUBHSM_H
 
 #include "ES_Configure.h"
-#include "ES_Framework.h"
+#include "ES_Events.h"
 
-uint8_t InitFollowLineSubHSM(void);
+uint8_t  InitFollowLineSubHSM(void);
 ES_Event RunFollowLineSubHSM(ES_Event ThisEvent);
 
-#endif
+#endif /* FOLLOWLINESUBHSM_H */

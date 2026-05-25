@@ -9,9 +9,12 @@
             <sourceEncoding>ISO-8859-1</sourceEncoding>
             <make-dep-projects/>
             <sourceRootList>
+                <sourceRootElem>../../ece118-library/include</sourceRootElem>
+                <sourceRootElem>../../ece118-library/src</sourceRootElem>
                 <sourceRootElem>../../include</sourceRootElem>
                 <sourceRootElem>../../src</sourceRootElem>
-                <sourceRootElem>/Users/shyam/ece118-robot/ece118-library</sourceRootElem>
+                <sourceRootElem>../../ece118-library/bootloader</sourceRootElem>
+                <sourceRootElem>/Users/shyam/ece118-robot/ece118-library/templates</sourceRootElem>
             </sourceRootList>
             <confList>
                 <confElem>
