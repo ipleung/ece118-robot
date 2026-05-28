@@ -16,8 +16,12 @@
 #include "GYRO_HSM.h"
 
 #include "BOARD.h"
+#include "GYRO_HSM.h"
+
+#include "BOARD.h"
 #include "ES_Configure.h"
 #include "ES_Framework.h"
+
 
 typedef enum {
     InitPState,

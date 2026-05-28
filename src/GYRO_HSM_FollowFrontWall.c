@@ -40,6 +40,10 @@ ES_Event RunSHSM_FollowFrontWall(ES_Event ThisEvent) {
                 case ES_ENTRY:
                     Drive_SetMecanum(-100, -1000, 0);
                     break;
+                case TAPE_DETECTED:
+                    if (ThisEvent.EventParam == TAPE_BL)
+                        TRANSITION_TO(DONE, ES_NO_EVENT);
+                    break;
             }
             break;
 
