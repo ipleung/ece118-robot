@@ -92,7 +92,7 @@ ES_Event RunSHSM_FollowTopWall(ES_Event ThisEvent) {
                 // end the timer event (if needed)
                 // stop the turn
                 TRANSITION_TO(followLine, ES_NO_EVENT);
-            } else if (ThisEvent.EventType == ES_EXIT) {
+a            } else if (ThisEvent.EventType == ES_EXIT) {
                 Drive_SetMecanum(0, 0, 0);
                 ThisEvent.EventType = ES_NO_EVENT;
             }
