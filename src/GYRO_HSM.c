@@ -13,10 +13,12 @@
  *   FindFrontEdge ... FindGoal  (stubs)
  */
 
+#include "GYRO_HSM.h"
+
+#include "BOARD.h"
 #include "ES_Configure.h"
 #include "ES_Framework.h"
-#include "BOARD.h"
-#include "GYRO_HSM.h"
+
 
 typedef enum {
     InitPState,
@@ -59,7 +61,6 @@ ES_Event RunHSM(ES_Event ThisEvent) {
     ES_Tattle();
 
     switch (CurrentState) {
-
         case InitPState:
             if (ThisEvent.EventType == ES_INIT) {
                 TRANSITION_TO(LocateBeacon, ES_NO_EVENT);

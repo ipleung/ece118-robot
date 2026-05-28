@@ -1,7 +1,7 @@
 BasedOnStyle: Google
 Language: Cpp
-IndentWidth: 2
-TabWidth: 2
+IndentWidth: 4
+TabWidth: 4
 AlignAfterOpenBracket: BlockIndent
 BinPackArguments: false
 Cpp11BracedListStyle: false

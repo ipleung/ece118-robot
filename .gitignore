@@ -63,4 +63,9 @@ _build/
 !cmake/**/user.cmake
 cmake/**/.generated/*
 cmake/**/CMake*
+<<<<<<< HEAD
 out/.DS_Store
+=======
+out/
+.DS_Store
+>>>>>>> c7a5a7c (modifies gitignore)
