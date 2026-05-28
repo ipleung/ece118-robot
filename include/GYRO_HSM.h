@@ -19,31 +19,29 @@ ES_Event RunHSM(ES_Event ThisEvent);
 // Locate Beacon //
 ///////////////////
 
-uint8_t  InitSHSM_FindBeacon(void);
 ES_Event RunSHSM_LocateBeacon(ES_Event ThisEvent);
 
 //////////////////////
 // Align Front Wall //
 //////////////////////
 
-uint8_t  InitSHSM_AlignFrontWall(void);
 ES_Event RunSHSM_AlignFrontWall(ES_Event ThisEvent);
 
 ////////////////////
 // Align Top Wall //
 ////////////////////
 
-
+ES_Event RunSHSM_FollowFrontWall(ES_Event ThisEvent);
 
 /////////////////////
 // Follow Top Wall //
 /////////////////////
 
-uint8_t  InitSHSM_FollowTopWall(void);
-ES_Event RunSHSM_FollowTopWall(ES_Event ThisEvent);
-
-uint8_t  InitFollowAvoidObjectSubHSM(void);
-ES_Event RunFollowAvoidObjectSubHSM(ES_Event ThisEvent);
+//uint8_t  InitSHSM_FollowTopWall(void);
+//ES_Event RunSHSM_FollowTopWall(ES_Event ThisEvent);
+//
+//uint8_t  InitFollowAvoidObjectSubHSM(void);
+//ES_Event RunFollowAvoidObjectSubHSM(ES_Event ThisEvent);
 
 ////////////////////////
 // Launch Steel Balls //

@@ -30,7 +30,7 @@ typedef enum {
     InitPState,
     TurnTowardsBeacon,
     Done
-} FindStartSubHSMState_t;
+} HSM_State_t;
 
 static const char *StateNames[] = {
     "InitPSubState",
@@ -38,35 +38,26 @@ static const char *StateNames[] = {
     "Done"
 };
 
-static FindStartSubHSMState_t CurrentState = InitPState;
-
-uint8_t InitSHSM_FindBeacon(void) {
-    ES_Event returnEvent;
-    CurrentState = InitPState;
-
-    returnEvent = RunSHSM_LocateBeacon(INIT_EVENT);
-    return (returnEvent.EventType == ES_NO_EVENT) ? TRUE : FALSE;
-}
+static HSM_State_t CurrentState = InitPState;
 
 ES_Event RunSHSM_LocateBeacon(ES_Event ThisEvent) {
 
 #ifdef SKIP_LOCATE_BEACON
     if (ThisEvent.EventType == ES_ENTRY)
         return (ES_Event) {
-        LOCATE_BEACON_DONE, 0
+        SHSM_DONE, 0
     };
 #endif
 
     uint8_t makeTransition = FALSE;
-    FindStartSubHSMState_t nextState;
+    HSM_State_t nextState;
 
     ES_Tattle();
 
     switch (CurrentState) {
         case InitPState:
-            if (ThisEvent.EventType == ES_ENTRY) {
+            if (ThisEvent.EventType != ES_EXIT)
                 TRANSITION_TO(TurnTowardsBeacon, ES_NO_EVENT);
-            }
             break;
 
         case TurnTowardsBeacon:
@@ -100,7 +91,7 @@ ES_Event RunSHSM_LocateBeacon(ES_Event ThisEvent) {
             break;
 
         case Done:
-            ThisEvent.EventType = LOCATE_BEACON_DONE;
+            ThisEvent.EventType = SHSM_DONE;
             return ThisEvent;
     }
 

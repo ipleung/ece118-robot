@@ -36,9 +36,7 @@ typedef enum {
     BEACON_LOST,
 
     /* HSM completion events */
-    LOCATE_BEACON_DONE,
-    ALIGN_FRONT_WALL_DONE,
-    FRONT_CORRECTION_DONE,
+    SHSM_DONE,
 
     NUMBEROFEVENTS,
 } ES_EventTyp_t;
@@ -62,9 +60,7 @@ static const char *EventNames[] __attribute__((unused)) = {
     "TAPE_NONE",
     "BEACON_FOUND",
     "BEACON_LOST",
-    "LOCATE_BEACON_DONE",
-    "ALIGN_FRONT_WALL_DONE",
-    "FRONT_CORRECTION_DONE",
+    "SHSM_DONE",
     "NUMBEROFEVENTS",
 };
 

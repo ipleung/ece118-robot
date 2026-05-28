@@ -10,53 +10,48 @@
 #include "GYRO_HSM.h"
 
 typedef enum {
-    InitPSubState,
-    SubFirstState,
-} FollowLineSubHSMState_t;
+    InitPState,
+    DriftRight,
+    Done
+} SHSM_State_t;
 
 static const char *StateNames[] = {
-    "InitPSubState",
-    "SubFirstState",
+    "InitPState",
+    "DriftRight",
+    "Done"
 };
 
-static FollowLineSubHSMState_t CurrentState = InitPSubState;
-
-uint8_t InitSHSMFollowFrontWall(void) {
-    ES_Event returnEvent;
-    CurrentState = InitPSubState;
-    returnEvent = RunSHSM_FollowTopWall(INIT_EVENT);
-    if (returnEvent.EventType == ES_NO_EVENT) {
-        return TRUE;
-    }
-    return FALSE;
-}
+static SHSM_State_t CurrentState = InitPState;
 
 ES_Event RunSHSM_FollowFrontWall(ES_Event ThisEvent) {
     uint8_t makeTransition = FALSE;
-    FollowLineSubHSMState_t nextState;
+    SHSM_State_t nextState;
 
     ES_Tattle();
 
     switch (CurrentState) {
-    case InitPSubState:
-        if (ThisEvent.EventType == ES_INIT) {
-            nextState = SubFirstState;
-            makeTransition = TRUE;
-            ThisEvent.EventType = ES_NO_EVENT;
-        }
-        break;
+        case InitPState:
+            if (ThisEvent.EventType != ES_EXIT)
+                TRANSITION_TO(DriftRight, ES_NO_EVENT);
+            break;
 
-    case SubFirstState:
-        break;
+        case DriftRight:
+            switch (ThisEvent.EventType) {
+                case ES_ENTRY:
+                    Drive_SetMecanum(-100, -1000, 0);
+                    break;
+            }
+            break;
 
-    default:
-        break;
+        case Done:
+            ThisEvent.EventType = ThisEvent.EventType == ES_EXIT ? ES_NO_EVENT : SHSM_DONE;
+            return ThisEvent;
     }
 
     if (makeTransition == TRUE) {
-        RunSHSM_FollowTopWall(EXIT_EVENT);
+        RunSHSM_FollowFrontWall(EXIT_EVENT);
         CurrentState = nextState;
-        RunSHSM_FollowTopWall(ENTRY_EVENT);
+        RunSHSM_FollowFrontWall(ENTRY_EVENT);
     }
 
     ES_Tail();

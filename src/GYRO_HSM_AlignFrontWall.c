@@ -50,15 +50,9 @@ static const char *StateNames[] = {
 
 static SHSM_State_t CurrentState = InitPSubState;
 
-uint8_t InitSHSM_AlignFrontWall(void) {
-    CurrentState = InitPSubState;
-    return RunSHSM_AlignFrontWall(INIT_EVENT).EventType == ES_NO_EVENT;
-}
-
 ES_Event RunSHSM_AlignFrontWall(ES_Event ThisEvent) {
     uint8_t makeTransition = FALSE;
     SHSM_State_t nextState;
-    uint8_t FL, F, FR;
 
     ES_Tattle();
 
@@ -132,8 +126,8 @@ ES_Event RunSHSM_AlignFrontWall(ES_Event ThisEvent) {
             break;
 
         case Done:
-            if (ThisEvent.EventType == ES_ENTRY)
-                ThisEvent.EventType = ALIGN_FRONT_WALL_DONE;
+            ThisEvent.EventType = ThisEvent.EventType == ES_EXIT ? ES_NO_EVENT : SHSM_DONE;
+            return ThisEvent;
     }
 
     if (makeTransition == TRUE) {
