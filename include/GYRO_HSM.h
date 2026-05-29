@@ -1,18 +1,18 @@
 #ifndef GYRO_HSM_H
 #define GYRO_HSM_H
 
+#include <stdint.h>
+#include <xc.h>
+
 #include "ES_Configure.h"
 #include "ES_Events.h"
-#include <xc.h>
-#include <stdint.h>
-
 
 ///////////////////////////
 // HSM Service functions //
 ///////////////////////////
 
-uint8_t  InitHSM(uint8_t Priority);
-uint8_t  PostHSM(ES_Event ThisEvent);
+uint8_t InitHSM(uint8_t Priority);
+uint8_t PostHSM(ES_Event ThisEvent);
 ES_Event RunHSM(ES_Event ThisEvent);
 
 ///////////////////
@@ -38,23 +38,14 @@ ES_Event RunSHSM_FollowFrontWall(ES_Event ThisEvent);
 /////////////////////
 
 ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent);
-//
-//uint8_t  InitFollowAvoidObjectSubHSM(void);
-//ES_Event RunFollowAvoidObjectSubHSM(ES_Event ThisEvent);
 
 ////////////////////////
-// Launch Steel Balls //
+// Launch  Balls      //
 ////////////////////////
 
+ES_Event RunShootingTestSubHSM(ES_Event ThisEvent);
 
-
-
-// 
-
-
-
-
-
-
+// uint8_t  InitFollowAvoidObjectSubHSM(void);
+// ES_Event RunFollowAvoidObjectSubHSM(ES_Event ThisEvent);
 
 #endif /* AUTOROBOTHSM_H */

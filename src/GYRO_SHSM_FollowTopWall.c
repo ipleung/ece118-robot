@@ -49,7 +49,7 @@ ES_Event RunSHSM_FollowTopWall(ES_Event ThisEvent) {
 
     switch (CurrentState) {
         case InitPSubState:  // If current state is initial Psedudo State
-            if (ThisEvent.EventType == ES_INIT)  // only respond to ES_Init
+            if (ThisEvent.EventType == ES_ENTRY)  // only respond to ES_Init
             {
                 // Transition logic from Initial Pseudo-State
                 // Attempt to enter the first active state (SearchingForLine)

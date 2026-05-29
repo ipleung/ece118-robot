@@ -29,15 +29,13 @@ typedef enum {
     Done,
 } HSM_State_t;
 
-static const char *StateNames[] = {
-    "InitPState",
-    "LocateBeacon",
-    "AlignFrontWall",
-    "FollowFrontWall",
-    "FollowRightWall",
-    "InISZ",
-    "Done"
-};
+static const char* StateNames[] = { "InitPState",
+                                    "LocateBeacon",
+                                    "AlignFrontWall",
+                                    "FollowFrontWall",
+                                    "FollowRightWall",
+                                    "InISZ",
+                                    "Done" };
 
 static HSM_State_t CurrentState = InitPState;
 static uint8_t MyPriority;
@@ -64,7 +62,7 @@ ES_Event RunHSM(ES_Event ThisEvent) {
     switch (CurrentState) {
         case InitPState:
             if (ThisEvent.EventType == ES_INIT) {
-                TRANSITION_TO(LocateBeacon, ES_NO_EVENT);
+                TRANSITION_TO(InISZ, ES_NO_EVENT);
             }
             break;
 
@@ -84,8 +82,9 @@ ES_Event RunHSM(ES_Event ThisEvent) {
 
         case FollowFrontWall:
             ThisEvent = RunSHSM_FollowFrontWall(ThisEvent);
-            
-            printf("HERE in HSM and %d\n", ThisEvent.EventType == SHSM_DONE); fflush(stdout);
+
+            printf("HERE in HSM and %d\n", ThisEvent.EventType == SHSM_DONE);
+            fflush(stdout);
 
             if (ThisEvent.EventType == SHSM_DONE) {
                 TRANSITION_TO(FollowRightWall, ES_NO_EVENT);
@@ -100,6 +99,13 @@ ES_Event RunHSM(ES_Event ThisEvent) {
             }
             break;
 
+        case InISZ:
+            ThisEvent = RunShootingTestSubHSM(ThisEvent);
+
+            if (ThisEvent.EventType == SHSM_DONE) {
+                TRANSITION_TO(Done, ES_NO_EVENT);
+            }
+            break;
         case Done:
             ThisEvent.EventType = ES_NO_EVENT;
             break;

@@ -87,6 +87,7 @@
       <itemPath>../../src/GYRO_EventChecker.c</itemPath>
       <itemPath>../../src/GYRO.c</itemPath>
       <itemPath>../../src/GYRO_EyesService.c</itemPath>
+      <itemPath>../../src/GYRO_HSM_ShootingTest.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
@@ -108,7 +109,7 @@
         <platformTool>Simulator</platformTool>
         <languageToolchain>XC32</languageToolchain>
         <languageToolchainVersion>5.10</languageToolchainVersion>
-        <platform>3</platform>
+        <platform>4</platform>
       </toolsSet>
       <packs>
         <pack name="PIC32MX_DFP" vendor="Microchip" version="1.6.369"/>
