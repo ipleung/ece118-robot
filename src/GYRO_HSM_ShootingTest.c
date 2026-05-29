@@ -48,7 +48,7 @@ ES_Event RunShootingTestSubHSM(ES_Event ThisEvent) {
                 case ES_ENTRY:
                     RC_SetPulseTime(RC_PORTW07, MINPULSE);
                     RC_SetPulseTime(RC_PORTW08, MINPULSE);
-                    ES_Timer_InitTimer(MAIN_TIMER, 100000);
+                    ES_Timer_InitTimer(MAIN_TIMER, 50000);
                     break;
                 case ES_TIMEOUT:
                     if (ThisEvent.EventParam == MAIN_TIMER) {
@@ -63,9 +63,9 @@ ES_Event RunShootingTestSubHSM(ES_Event ThisEvent) {
         case DriveMotor:
             switch (ThisEvent.EventType) {
                 case ES_ENTRY:
-                    RC_SetPulseTime(RC_PORTW07, 1500);
-                    RC_SetPulseTime(RC_PORTW08, 1500);
-                    ES_Timer_InitTimer(MAIN_TIMER, 100000);
+                    RC_SetPulseTime(RC_PORTW07, 1250);
+                    RC_SetPulseTime(RC_PORTW08, 1250);
+                    ES_Timer_InitTimer(MAIN_TIMER, 5000000 * 5);
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
                 case ES_TIMEOUT:
