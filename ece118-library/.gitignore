@@ -1,0 +1,113 @@
+# ============================================================
+# MPLAB X Project .gitignore
+# ============================================================
+
+
+# --- MPLAB X Build Artifacts ---
+build/
+dist/
+nbproject/build/
+nbproject/dist/
+nbproject/disassembly/
+disassembly/
+_build/
+out/
+Package-*
+.generated_files/
+*.o
+*.o.d
+*.elf
+*.hex
+*.cof
+*.map
+*.a
+*.so
+
+
+# --- MPLAB X Project / IDE Files ---
+# Keep project.xml and configurations.xml (define project structure)
+# but ignore user-specific and generated IDE files
+nbproject/
+!nbproject/project.xml
+!nbproject/configurations.xml
+Makefile*
+*.mcp
+*.mcs
+*.mcw
+*.mk
+*.properties
+!project.xml
+!configurations.xml
+
+
+# --- MPLAB X User-Specific Settings ---
+# Contains local tool paths, programmer serial numbers (e.g., PICkit 4 SN),
+# and other machine-specific config that differs between developers
+nbproject/private/
+private/
+Makefile-genesis.properties
+
+
+# --- CMake (if used alongside MPLAB) ---
+cmake/**/.generated/*
+cmake/**/CMake*
+!cmake/**/user.cmake
+
+
+# --- C / Embedded C ---
+a.out
+*.exe
+
+
+# --- Java (MPLAB X is Java-based; ignore build output) ---
+*.class
+*.jar
+*.war
+*.ear
+
+
+# --- Logs ---
+*.log
+*.bash
+
+
+# --- Archives & Packages ---
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.pkg
+
+
+# --- Disk Images & Binaries ---
+*.dmg
+*.img
+*.iso
+*.dll
+*.pdf
+
+
+# --- Editor & IDE Backup Files ---
+*.bak
+*.swp
+*.swo
+*~
+
+
+# --- VS Code ---
+.vscode/
+
+
+# --- OS-Specific ---
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+
+# --- XML (generated; real project XML whitelisted above) ---
+*.xml
+!nbproject/project.xml
+!nbproject/configurations.xml

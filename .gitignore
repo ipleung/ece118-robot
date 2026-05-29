@@ -1,21 +1,10 @@
-<<<<<<< HEAD
 # ============================================================
-# MPLAB X Project .gitignore (Fixed for Portability)
+# MPLAB X Project .gitignore
+# Microchip/MPLAB X development
 # ============================================================
 
-# --- MPLAB X Build Artifacts ---
-*.d
-*.pre
-*.p1
-*.lst
-*.sym
-*.obj
-*.o
-*.sdb
-*.obj.dmp
-html/
 
-# MPLAB X IDE (Netbeans) specific
+# --- MPLAB X IDE (Netbeans) ---
 **/*.X/~*.*
 **/*.X/build/
 **/*.X/debug/
@@ -27,45 +16,65 @@ html/
 **/*.X/nbproject/*.bash
 **/*.X/nbproject/Makefile-genesis.properties
 **/*.X/queuelogs/
+nbproject/
+projects/stepper_part5.X/nbproject/Makefile-default.mk
 
-# MCC specific
+
+# --- MCC (MPLAB Code Configurator) ---
 **/*.X/*mc3.bak*
 **/*.X/*.bak*/
 
-# --- C / Embedded ---
+
+# --- Build Artifacts ---
+*.d
+*.pre
+*.p1
+*.lst
+*.sym
+*.obj
+*.obj.dmp
+*.o
+*.sdb
+html/
 a.out
-*.exe
-*.zip
-*.tar.gz
-
-# --- IDE Specific ---
-.vscode/
-.cache/
-
-# NOTE: We do NOT ignore *.xml or *.properties globally here 
-# because nbproject/project.properties and nbproject/project.xml 
-# must be shared for the project to open on other machines.
-projects/gencompdb.py
-projects/stepper_part5.X/nbproject/Makefile-default.mk
-=======
+build/
+_build/
+dist/
+debug/
+disassembly/
+.generated_files/
+Package-*
 /projects/template.X/build/
 /projects/template.X/dist/
->>>>>>> motor_service
 
-.generated_files/
-build/
-dist/
-nbproject/
-Makefile*
-Package-*
-private/
-_build/
+
+# --- CMake ---
 !cmake/**/user.cmake
 cmake/**/.generated/*
 cmake/**/CMake*
-<<<<<<< HEAD
-out/.DS_Store
-=======
-out/
+
+
+# --- Archives & Large Files ---
+*.zip
+*.tar.gz
+*.exe
+
+
+# --- IDE & Editor ---
+.vscode/
+.cache/
+Makefile*
+
+
+# --- macOS ---
 .DS_Store
->>>>>>> c7a5a7c (modifies gitignore)
+out/.DS_Store
+out/
+
+
+# --- Project-Specific Exclusions ---
+# NOTE: *.xml and *.properties are NOT ignored globally —
+# nbproject/project.properties and nbproject/project.xml
+# must be shared for the project to open on other machines.
+projects/gencompdb.py
+private/
