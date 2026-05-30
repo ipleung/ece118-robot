@@ -28,8 +28,10 @@ typedef enum {
     /* tape */
     TAPE_DETECTED,
     TAPE_LOST,
-    TAPE_ANY,
-    TAPE_NONE,
+
+    // bump
+    BUMP_PRESSED,
+    BUMP_LOST,
 
     /* beacon (stubbed inside FindStartSubHSM for now) */
     BEACON_CROSSED,
@@ -37,6 +39,7 @@ typedef enum {
 
     /* HSM completion events */
     SHSM_DONE,
+    HSM_TRANSITION,
 
     NUMBEROFEVENTS,
 } ES_EventTyp_t;
@@ -56,11 +59,12 @@ static const char *EventNames[] __attribute__((unused)) = {
     "BATTERY_DISCONNECTED",
     "TAPE_DETECTED",
     "TAPE_LOST",
-    "TAPE_ANY",
-    "TAPE_NONE",
+    "BUMP_PRESSED",
+    "BUMP_LOST",
     "BEACON_FOUND",
     "BEACON_LOST",
     "SHSM_DONE",
+    "HSM_TRANSITION",
     "NUMBEROFEVENTS",
 };
 
@@ -91,7 +95,7 @@ static const char *EventNames[] __attribute__((unused)) = {
 #define TIMER9_RESP_FUNC TIMER_UNUSED
 #define TIMER10_RESP_FUNC TIMER_UNUSED
 #define TIMER11_RESP_FUNC PostHSM
-#define TIMER12_RESP_FUNC TIMER_UNUSED
+#define TIMER12_RESP_FUNC PostHSM
 #define TIMER13_RESP_FUNC TIMER_UNUSED
 #define TIMER14_RESP_FUNC TIMER_UNUSED
 #define TIMER15_RESP_FUNC TIMER_UNUSED
@@ -100,6 +104,7 @@ static const char *EventNames[] __attribute__((unused)) = {
 #define BEACON_STUB_TIMER 3
 #define GYROS_EYES_TIMER 7
 #define MAIN_TIMER 11
+#define SECOND_TIMER 12
 
 
 /****************************************************************************/

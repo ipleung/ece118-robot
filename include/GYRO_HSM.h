@@ -33,11 +33,19 @@ ES_Event RunSHSM_AlignFrontWall(ES_Event ThisEvent);
 
 ES_Event RunSHSM_FollowFrontWall(ES_Event ThisEvent);
 
-/////////////////////
-// Follow Top Wall //
-/////////////////////
+///////////////////////
+// Follow Right Wall //
+///////////////////////
 
 ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent);
+
+//////////////
+// Maneuver //
+//////////////
+
+ES_Event RunSHSM_Maneuver(ES_Event ThisEvent);
+
+
 
 ////////////////////////
 // Launch  Balls      //

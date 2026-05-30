@@ -66,6 +66,7 @@
         <itemPath>../../src/GYRO_HSM_FollowFrontWall.c</itemPath>
         <itemPath>../../src/GYRO_HSM_AlignFrontWall.c</itemPath>
         <itemPath>../../src/GYRO_SHSM_FollowRightWall.c</itemPath>
+        <itemPath>../../src/GYRO_SHSM_Maneuver.c</itemPath>
       </logicalFolder>
       <itemPath>../../ece118-library/src/AD.c</itemPath>
       <itemPath>../../ece118-library/src/BOARD.c</itemPath>

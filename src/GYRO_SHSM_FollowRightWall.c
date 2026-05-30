@@ -29,6 +29,13 @@ ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
     SHSM_State_t nextState;
 
     ES_Tattle();
+
+    if (ThisEvent.EventType == BUMP_PRESSED) {
+        uint16_t eventParam = ThisEvent.EventParam;
+
+    }
+
+
     switch (CurrentState) {
         case InitPState:
             if (ThisEvent.EventType != ES_EXIT) {
@@ -66,7 +73,20 @@ ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
                         case TAPE_R:
                             TRANSITION_TO(ArcCCW, ES_NO_EVENT);
                             break;
+
                     }
+                    break;
+
+                case BUMP_PRESSED:
+                    printf("%d ja\n", ThisEvent.EventParam);
+                    fflush(stdout);
+                    if (ThisEvent.EventParam == BUMP_BR || ThisEvent.EventParam == BUMP_BL) {
+
+                        PostHSM((ES_Event) {
+                            HSM_TRANSITION, 5
+                        });
+                    }
+                    break;
             }
             break;
 
@@ -75,10 +95,12 @@ ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
                 case ES_ENTRY:
                     Drive_SetMecanum(-850, 0, -300);
                     break;
+
                 case TAPE_LOST:
                     if (ThisEvent.EventParam == TAPE_R)
                         TRANSITION_TO(Reverse, ES_NO_EVENT);
                     break;
+
                 case TAPE_DETECTED:
                     switch (ThisEvent.EventParam) {
                         case TAPE_BL:
@@ -88,6 +110,18 @@ ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
                             TRANSITION_TO(ArcCW, ES_NO_EVENT);
                             break;
                     }
+                    break;
+
+                case BUMP_PRESSED:
+                    printf("%d ja\n", ThisEvent.EventParam);
+                    fflush(stdout);
+                    if (ThisEvent.EventParam == BUMP_BR || ThisEvent.EventParam == BUMP_BL) {
+
+                        PostHSM((ES_Event) {
+                            HSM_TRANSITION, 5
+                        });
+                    }
+                    break;
             }
             break;
 
@@ -96,6 +130,7 @@ ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
                 case ES_ENTRY:
                     Drive_SetMecanum(-850, 0, 0);
                     break;
+
                 case TAPE_DETECTED:
                     switch (ThisEvent.EventParam) {
                         case TAPE_B:
@@ -107,6 +142,17 @@ ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
                         case TAPE_BL:
                             TRANSITION_TO(Done, ES_NO_EVENT);
                             break;
+                    }
+                    break;
+
+                case BUMP_PRESSED:
+                    printf("%d ja\n", ThisEvent.EventParam);
+                    fflush(stdout);
+                    if (ThisEvent.EventParam == BUMP_BR || ThisEvent.EventParam == BUMP_BL) {
+
+                        PostHSM((ES_Event) {
+                            HSM_TRANSITION, 5
+                        });
                     }
                     break;
             }

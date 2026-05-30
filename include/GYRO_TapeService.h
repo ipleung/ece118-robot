@@ -42,6 +42,38 @@ ES_Event RunTapeService(ES_Event ThisEvent);
 
 uint8_t TapeService_IsOnTape(TapeSensor_t sensor);
 
-static void SampleAllSensors(void);
+void SampleTapeSensors(void);
+
+// bump sensors
+
+typedef enum {
+    BUMP_BL_PIN = PIN5,
+    BUMP_BR_PIN = PIN6,
+    BUMP_FR_PIN = PIN7,
+    BUMP_FL_PIN = PIN8,
+
+} BumpSensorPin_t;
+
+static const BumpSensorPin_t BumpSensorPins[] = {BUMP_BL_PIN, BUMP_BR_PIN, BUMP_FR_PIN, BUMP_FL_PIN};
+
+static const uint16_t BumpSensorPinBitmask = BUMP_BL_PIN | BUMP_BR_PIN | BUMP_FR_PIN | BUMP_FL_PIN;
+
+typedef enum {
+    BUMP_BL,
+    BUMP_BR,
+    BUMP_FR,
+    BUMP_FL,
+
+} BumpSensor_t;
+
+uint8_t InitBumpService(uint8_t Priority);
+
+uint8_t PostBumpService(ES_Event ThisEvent);
+
+ES_Event RunBumpService(ES_Event ThisEvent);
+
+uint8_t BumpService_IsPressed(BumpSensor_t bumpSensor);
+
+void SampleBumpSensors(void);
 
 #endif
