@@ -8,6 +8,7 @@
 #include <xc.h>
 #include <BOARD.h>
 #include <AD.h>
+#include "ES_Configure.h"
 #include <sys/attribs.h> //needed to use an interrupt
 
 
@@ -391,6 +392,7 @@ void __ISR(_ADC_VECTOR, IPL1SOFT) ADCIntHandler(void)
         PrevFilt_BatVoltage = CurFilt_BatVoltage;
         CurFilt_BatVoltage = Filt_BatVoltage;
         SampleCount = 0;
+#ifndef IGNORE_BATTERY
         //check for battery undervoltage check
         if ((CurFilt_BatVoltage <= BAT_VOLTAGE_LOCKOUT) && (PrevFilt_BatVoltage <= BAT_VOLTAGE_LOCKOUT) && (AD_ReadADPin(BAT_VOLTAGE_MONITOR) > BAT_VOLTAGE_NO_BAT)) {
             BOARD_End();
@@ -399,6 +401,7 @@ void __ISR(_ADC_VECTOR, IPL1SOFT) ADCIntHandler(void)
                 while (!IsTransmitEmpty());
             }
         }
+#endif
     }
     //if pins are changed add pins
     if (PinsToAdd | PinsToRemove) {

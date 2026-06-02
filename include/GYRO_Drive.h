@@ -26,4 +26,7 @@ void Drive_Right(uint16_t speed);
 
 void Drive_SetMecanum(int16_t y, int16_t x, int16_t spin);
 
+/* wheelNum 1=FL, 2=FR, 3=BL, 4=BR; other wheels stopped */
+void Drive_SetWheel(uint8_t wheelNum, int16_t speed);
+
 #endif

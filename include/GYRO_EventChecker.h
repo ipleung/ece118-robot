@@ -17,6 +17,8 @@ typedef enum {
 
 uint8_t InitEventChecker();
 
-uint8_t SampleADCPins();
+uint8_t SampleADCPins(void);
+
+uint8_t CheckDriveKeys(void);
 
 #endif

@@ -10,6 +10,7 @@
 
 #include <BOARD.h>
 #include <xc.h>
+#include "ES_Configure.h"
 #ifndef DISABLE_ADINIT
 #include <AD.h>
 #endif

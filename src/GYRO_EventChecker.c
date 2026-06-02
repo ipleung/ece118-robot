@@ -3,6 +3,8 @@
 #include "ES_Configure.h"
 #include "ES_Framework.h"
 #include "GYRO.h"
+#include "GYRO_Drive.h"
+#include "serial.h"
 #include <AD.h>
 
 //#define PRINT_OUTPUT
@@ -43,11 +45,40 @@ static BeaconDir_t beaconLastSeen = BeaconOnRight;
 #define AD_PORTV5 (1<<2)
 #define AD_PORTV6 (1<<3)
 
-uint8_t InitEventChecker() {
-    AD_AddPins(AD_PORTV3 | AD_PORTV4 | AD_PORTV5 | AD_PORTV6);
-    //    ES_Timer_InitTimer(ADC_TIMER, 100);
-
+uint8_t InitEventChecker(void) {
     return 0;
+}
+
+uint8_t CheckDriveKeys(void) {
+    if (IsReceiveEmpty()) {
+        return FALSE;
+    }
+
+    char key = (char) GetChar();
+    switch (key) {
+    case 'f':
+    case 'F':
+        Drive_SetMecanum(-DRIVE_MAX_SPEED, 0, 0);
+        break;
+    case '1':
+        Drive_SetWheel(1, DRIVE_MAX_SPEED);
+        break;
+    case '2':
+        Drive_SetWheel(2, DRIVE_MAX_SPEED);
+        break;
+    case '3':
+        Drive_SetWheel(3, DRIVE_MAX_SPEED);
+        break;
+    case '4':
+        Drive_SetWheel(4, DRIVE_MAX_SPEED);
+        break;
+    case '0':
+        Drive_Stop();
+        break;
+    default:
+        return FALSE;
+    }
+    return TRUE;
 }
 
 uint8_t SampleADCPins() {

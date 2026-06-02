@@ -70,7 +70,6 @@ ES_Event RunTapeService(ES_Event ThisEvent) {
 
     ES_Timer_InitTimer(TAPE_SAMPLE_TIMER, SENSOR_SAMPLE_PERIOD);
     SampleTapeSensors();
-    SampleBumpSensors();
 
     return EVENT_NO_EVENT;
 }
@@ -88,10 +87,16 @@ void SampleTapeSensors(void) {
         printf("%d ", newBit);
 #endif
 
-        if (newBit != tapeStateBits[i])
-            PostHSM((ES_Event) {
-                newBit == TAPE_HIGH ? TAPE_DETECTED : TAPE_LOST, i
-            });
+        if (newBit != tapeStateBits[i]) {
+            static const char *const TapeNames[] = {
+                "TAPE_BL", "TAPE_B", "TAPE_BR", "TAPE_R",
+                "TAPE_FR", "TAPE_F", "TAPE_FL", "TAPE_L"
+            };
+            printf("%s %s\r\n",
+                   newBit == TAPE_HIGH ? "TAPE_DETECTED" : "TAPE_LOST",
+                   TapeNames[i]);
+            fflush(stdout);
+        }
         tapeStateBits[i] = newBit;
     }
 

@@ -149,6 +149,17 @@ void Drive_Stop(void) {
     SetMotor(MOTOR_BL, 0);
     SetMotor(MOTOR_BR, 0);
 }
+
+void Drive_SetWheel(uint8_t wheelNum, int16_t speed) {
+    Drive_Stop();
+    switch (wheelNum) {
+        case 1: SetMotor(MOTOR_FL, speed); break;
+        case 2: SetMotor(MOTOR_FR, speed); break;
+        case 3: SetMotor(MOTOR_BL, speed); break;
+        case 4: SetMotor(MOTOR_BR, speed); break;
+        default: break;
+    }
+}
 //
 //void Drive_Forward(uint16_t speed) {
 //    SetMotor(MOTOR_FL,  (int16_t)speed);
