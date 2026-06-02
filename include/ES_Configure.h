@@ -5,10 +5,14 @@
 #ifndef CONFIGURE_H
 #define CONFIGURE_H
 
-#define USE_TATTLETALE
+#define USE_TATTLETALE_DISABLED
 
 /* No battery sense on this robot: skip undervoltage lockout in AD.c */
 #define IGNORE_BATTERY
+
+/* When running this project as a standalone shootball test harness,
+ * don't rely on the top-level HSM being present. */
+#define SHOOT_BALL_TEST_NO_HSM
 
 /****************************************************************************/
 
@@ -110,37 +114,19 @@ static const char* EventNames[] __attribute__((unused)) = {
 
 /****************************************************************************/
 #define MAX_NUM_SERVICES 8
-#define NUM_SERVICES 1
+#define NUM_SERVICES 2
 
 /* slot 0 - tape */
 #define SERV_0_HEADER "GYRO_TapeService.h"
 #define SERV_0_INIT InitTapeService
 #define SERV_0_RUN RunTapeService
 #define SERV_0_QUEUE_SIZE 8
-#if NUM_SERVICES > 4
-#define SERV_4_HEADER "TestService.h"
-#define SERV_4_INIT TestServiceInit
-#define SERV_4_RUN TestServiceRun
-#define SERV_4_QUEUE_SIZE 3
-#endif
-#if NUM_SERVICES > 5
-#define SERV_5_HEADER "TestService.h"
-#define SERV_5_INIT TestServiceInit
-#define SERV_5_RUN TestServiceRun
-#define SERV_5_QUEUE_SIZE 3
-#endif
-#if NUM_SERVICES > 6
-#define SERV_6_HEADER "TestService.h"
-#define SERV_6_INIT TestServiceInit
-#define SERV_6_RUN TestServiceRun
-#define SERV_6_QUEUE_SIZE 3
-#endif
-#if NUM_SERVICES > 7
-#define SERV_7_HEADER "TestService.h"
-#define SERV_7_INIT TestServiceInit
-#define SERV_7_RUN TestServiceRun
-#define SERV_7_QUEUE_SIZE 3
-#endif
+
+/* slot 1 - shoot-ball */
+#define SERV_1_HEADER "GYRO_ShootBall.h"
+#define SERV_1_INIT InitShootBall
+#define SERV_1_RUN RunShootBall
+#define SERV_1_QUEUE_SIZE 8
 
 /****************************************************************************/
 #define POST_KEY_FUNC ES_PostAll

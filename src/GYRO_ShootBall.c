@@ -5,6 +5,7 @@
 #include "GYRO_HSM.h"
 #include "IO_Ports.h"
 #include "RC_Servo.h"
+#include <stdio.h>
 
 #define BLDC_TOP RC_PORTW07
 #define BLDC_BOTTOM RC_PORTW08
@@ -90,7 +91,13 @@ ES_Event RunShootBall(ES_Event ThisEvent) {
                             break;
 
                         case SHOOT_PERIOD_TIMER:
-                            PostHSM((ES_Event){SHOOT_BALL_DONE, 0});
+                    /* In the standalone test harness, avoid posting to the top-level HSM. */
+#ifndef SHOOT_BALL_TEST_NO_HSM
+                    PostHSM((ES_Event){SHOOT_BALL_DONE, 0});
+#else
+                    printf("SHOOT_BALL_DONE\r\n");
+                    fflush(stdout);
+#endif
                             TRANSITION_TO(Idle, ES_NO_EVENT);
                             break;
                     }

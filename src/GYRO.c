@@ -1,14 +1,17 @@
 /*
- * Tape-sensor and drive test harness.
+ * Tape-sensor + drive + shootball test harness.
  *
- * Prints TAPE_DETECTED / TAPE_LOST only (see GYRO_TapeService.c).
- * UART keys (115200):
- *   f  all mecanum wheels forward
- *   1  front-left  full speed
- *   2  front-right full speed
- *   3  back-left   full speed
- *   4  back-right  full speed
- *   0  stop all motors
+ * Tape transitions are printed from GYRO_TapeService.c.
+ *
+ * UART (115200) commands:
+ *   f          all mecanum wheels forward
+ *   1-4        single mecanum wheel full speed (FL, FR, BL, BR)
+ *   0          stop all mecanum wheels
+ *
+ *   bNNNN;     set BLDC bottom pulse width (RC_PORTW08)
+ *   tNNNN;     set BLDC top pulse width (RC_PORTW07)
+ *   l0; / l1;  loader motor on/off (PORTW pin 3)
+ *   s;         run shootball FSM once (posts SHOOT_BALL)
  */
 
 #include <BOARD.h>
@@ -29,10 +32,14 @@ void main(void)
             ;
     }
 
-    printf("\r\n=== Tape + drive test harness ===\r\n");
+    printf("\r\n=== Tape + shootball + drive test harness ===\r\n");
     printf("  f     all wheels forward\r\n");
     printf("  1-4   single wheel full speed (FL, FR, BL, BR)\r\n");
-    printf("  0     stop all motors\r\n\r\n");
+    printf("  0     stop all mecanum wheels\r\n");
+    printf("  bNNNN; set BLDC bottom pulse (RC_PORTW08)\r\n");
+    printf("  tNNNN; set BLDC top pulse    (RC_PORTW07)\r\n");
+    printf("  l0; / l1; loader motor PORTW pin3\r\n");
+    printf("  s;    run shootball FSM\r\n\r\n");
 
     ErrorType = ES_Initialize();
     if (ErrorType == Success) {
