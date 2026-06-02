@@ -1,4 +1,5 @@
 /*
+<<<<<<< Updated upstream
  * IO debug harness for the Uno32 I/O protection board.
  *
  * UART commands (115200):
@@ -6,6 +7,20 @@
  *   i - set all I/O pins to INPUT and sample levels
  *   r - refresh the pin diagram without changing mode
  *   ? - help
+=======
+ * IO debug harness for the ECE118 Uno32 I/O protection board.
+ *
+ * Selected port pin levels are shown on the three LED banks:
+ *   Bank 1 (red):    pins 3-6
+ *   Bank 2 (yellow): pins 7-10  (pins 9-10 only on X/Y/Z)
+ *   Bank 3 (green):  pins 11-12 on X/Y/Z, or mirrors pins 3-6 on V/W
+ *
+ * UART (115200):
+ *   v/w/x/y/z - select port to display
+ *   i         - all pins INPUT  (PWM off)
+ *   o         - all pins OUTPUT (PWM on Z06 Y12 Y10 Y04 X11)
+ *   ?         - help
+>>>>>>> Stashed changes
  */
 
 #include <xc.h>
@@ -14,6 +29,10 @@
 
 #include "BOARD.h"
 #include "IO_Ports.h"
+<<<<<<< Updated upstream
+=======
+#include "LED.h"
+>>>>>>> Stashed changes
 #include "pwm.h"
 #include "serial.h"
 
@@ -23,17 +42,35 @@
 
 #define ALL_PWM_PINS (PWM_PORTZ06 | PWM_PORTY12 | PWM_PORTY10 | PWM_PORTY04 | PWM_PORTX11)
 
+<<<<<<< Updated upstream
 #define PWM_TEST_DUTY 500u
 #define INPUT_REFRESH_TICKS 20000000u
 
+=======
+#define LED_PORTX_PINS (PIN3 | PIN4 | PIN5 | PIN6 | PIN7 | PIN8 | PIN9 | PIN10 | PIN12)
+#define LED_PORTY_PINS (PIN3 | PIN4 | PIN5)
+
+#define PWM_TEST_DUTY 500u
+#define LED_REFRESH_TICKS 500000u
+
+>>>>>>> Stashed changes
 typedef enum {
     IO_MODE_INPUT = 0,
     IO_MODE_OUTPUT
 } IoMode_t;
 
+<<<<<<< Updated upstream
 static IoMode_t g_mode = IO_MODE_OUTPUT;
 static uint8_t g_pwmActive = FALSE;
 
+=======
+static IoMode_t g_mode = IO_MODE_INPUT;
+static int8_t g_displayPort = PORTW;
+static uint8_t g_pwmActive = FALSE;
+
+static const char PORT_LABELS[] = {'V', 'W', 'X', 'Y', 'Z'};
+
+>>>>>>> Stashed changes
 static uint16_t PortMask(int8_t port)
 {
     if (port <= PORTW) {
@@ -45,6 +82,7 @@ static uint16_t PortMask(int8_t port)
     return PORTXYZ_ALL_PINS;
 }
 
+<<<<<<< Updated upstream
 static uint8_t PinIsPwm(int8_t port, uint8_t pin)
 {
     if (port == PORTZ && pin == 6) {
@@ -169,6 +207,17 @@ static unsigned int PwmChannelForPin(int8_t port, uint8_t pin)
         return PWM_PORTX11;
     }
     return 0;
+=======
+static uint8_t PortIsSixPin(int8_t port)
+{
+    return port <= PORTW;
+}
+
+static void RestoreLedPinDirections(void)
+{
+    IO_PortsSetPortOutputs(PORTX, LED_PORTX_PINS);
+    IO_PortsSetPortOutputs(PORTY, LED_PORTY_PINS);
+>>>>>>> Stashed changes
 }
 
 static void PwmStop(void)
@@ -211,6 +260,10 @@ static void SetAllPortsInput(void)
     IO_PortsSetPortInputs(PORTX, PORTXYZ_ALL_PINS);
     IO_PortsSetPortInputs(PORTY, PORTXYZ_ALL_PINS);
     IO_PortsSetPortInputs(PORTZ, PORTZ_IO_PINS);
+<<<<<<< Updated upstream
+=======
+    RestoreLedPinDirections();
+>>>>>>> Stashed changes
     g_mode = IO_MODE_INPUT;
 }
 
@@ -226,10 +279,15 @@ static void SetAllPortsOutput(void)
     IO_PortsWritePort(PORTX, 0);
     IO_PortsWritePort(PORTY, 0);
     IO_PortsWritePort(PORTZ, 0);
+<<<<<<< Updated upstream
+=======
+    RestoreLedPinDirections();
+>>>>>>> Stashed changes
     PwmStart();
     g_mode = IO_MODE_OUTPUT;
 }
 
+<<<<<<< Updated upstream
 static void PrintPinCell(int8_t port, uint8_t pin)
 {
     if (PinIsGroundedHeader(port, pin)) {
@@ -323,41 +381,129 @@ static void PrintPinDiagram(void)
         }
     }
     printf("============================================================\r\n");
+=======
+static unsigned char PatternForPins(uint16_t value, uint16_t pinMask, uint8_t firstPin)
+{
+    unsigned char pattern = 0;
+    uint8_t bit;
+
+    for (bit = 0; bit < 4; bit++) {
+        uint16_t pinBit = (uint16_t)(1u << (firstPin + bit));
+        if ((pinMask & pinBit) && (value & pinBit)) {
+            pattern |= (unsigned char)(1u << bit);
+        }
+    }
+    return pattern;
+}
+
+static void DisplayPortOnLeds(int8_t port)
+{
+    uint16_t value = (uint16_t)IO_PortsReadPort(port);
+    uint16_t mask = PortMask(port);
+    unsigned char bank1;
+    unsigned char bank2;
+    unsigned char bank3;
+
+    bank1 = PatternForPins(value, mask, 3);
+    bank2 = PatternForPins(value, mask, 7);
+    bank3 = PatternForPins(value, mask, 11);
+
+    if (PortIsSixPin(port)) {
+        bank3 = bank1;
+    }
+
+    LED_SetBank(LED_BANK1, bank1);
+    LED_SetBank(LED_BANK2, bank2);
+    LED_SetBank(LED_BANK3, bank3);
+>>>>>>> Stashed changes
 }
 
 static void PrintHelp(void)
 {
+<<<<<<< Updated upstream
     printf("\r\nCommands:\r\n");
     printf("  o  all pins OUTPUT (PWM active on Z06 Y12 Y10 Y04 X11)\r\n");
     printf("  i  all pins INPUT  (PWM stopped, levels sampled)\r\n");
     printf("  r  refresh diagram\r\n");
     printf("  ?  this help\r\n");
+=======
+    printf("\r\nIO LED display harness\r\n");
+    printf("  v/w/x/y/z  select port shown on LED banks\r\n");
+    printf("  i          all pins INPUT\r\n");
+    printf("  o          all pins OUTPUT + PWM on motor pins\r\n");
+    printf("  ?          help\r\n");
+    printf("LED map: B1=pin3-6  B2=pin7-10  B3=pin11-12 (B3 mirrors B1 on V/W)\r\n");
+    printf("ON = pin HIGH\r\n");
+}
+
+static void SelectPort(int8_t port)
+{
+    g_displayPort = port;
+    printf("\r\nDisplaying PORT %c on LED banks\r\n", PORT_LABELS[port]);
+    DisplayPortOnLeds(g_displayPort);
+>>>>>>> Stashed changes
 }
 
 static void HandleCommand(char cmd)
 {
     switch (cmd) {
+<<<<<<< Updated upstream
     case 'o':
     case 'O':
         SetAllPortsOutput();
         printf("\r\nSwitched to OUTPUT mode.\r\n");
         PrintPinDiagram();
+=======
+    case 'v':
+    case 'V':
+        SelectPort(PORTV);
+        break;
+    case 'w':
+    case 'W':
+        SelectPort(PORTW);
+        break;
+    case 'x':
+    case 'X':
+        SelectPort(PORTX);
+        break;
+    case 'y':
+    case 'Y':
+        SelectPort(PORTY);
+        break;
+    case 'z':
+    case 'Z':
+        SelectPort(PORTZ);
+>>>>>>> Stashed changes
         break;
     case 'i':
     case 'I':
         SetAllPortsInput();
+<<<<<<< Updated upstream
         printf("\r\nSwitched to INPUT mode.\r\n");
         PrintPinDiagram();
         break;
     case 'r':
     case 'R':
         PrintPinDiagram();
+=======
+        printf("\r\nINPUT mode - LEDs show live pin levels\r\n");
+        DisplayPortOnLeds(g_displayPort);
+        break;
+    case 'o':
+    case 'O':
+        SetAllPortsOutput();
+        printf("\r\nOUTPUT mode - PWM active on Z06 Y12 Y10 Y04 X11\r\n");
+        DisplayPortOnLeds(g_displayPort);
+>>>>>>> Stashed changes
         break;
     case '?':
         PrintHelp();
         break;
     default:
+<<<<<<< Updated upstream
         printf("\r\nUnknown command '%c' (try ?)\r\n", cmd);
+=======
+>>>>>>> Stashed changes
         break;
     }
 }
@@ -368,11 +514,28 @@ int main(void)
 
     BOARD_Init();
 
+<<<<<<< Updated upstream
     printf("\r\n\r\n=== IO Board Debug Harness ===\r\n");
     PrintHelp();
 
     SetAllPortsOutput();
     PrintPinDiagram();
+=======
+    printf("\r\n\r\n=== IO Board LED Debug Harness ===\r\n");
+    PrintHelp();
+
+    if (LED_Init() != SUCCESS) {
+        printf("FATAL: LED_Init failed\r\n");
+        while (1);
+    }
+    if (LED_AddBanks(LED_BANK1 | LED_BANK2 | LED_BANK3) != SUCCESS) {
+        printf("FATAL: LED_AddBanks failed\r\n");
+        while (1);
+    }
+
+    SetAllPortsInput();
+    SelectPort(PORTW);
+>>>>>>> Stashed changes
     lastRefresh = _CP0_GET_COUNT();
 
     while (1) {
@@ -381,9 +544,14 @@ int main(void)
             lastRefresh = _CP0_GET_COUNT();
         }
 
+<<<<<<< Updated upstream
         if (g_mode == IO_MODE_INPUT &&
             (_CP0_GET_COUNT() - lastRefresh) >= INPUT_REFRESH_TICKS) {
             PrintPinDiagram();
+=======
+        if ((_CP0_GET_COUNT() - lastRefresh) >= LED_REFRESH_TICKS) {
+            DisplayPortOnLeds(g_displayPort);
+>>>>>>> Stashed changes
             lastRefresh = _CP0_GET_COUNT();
         }
     }
