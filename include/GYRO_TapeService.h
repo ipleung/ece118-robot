@@ -47,8 +47,8 @@ void SampleTapeSensors(void);
 // bump sensors
 
 typedef enum {
-    BUMP_BL_PIN = PIN5,
-    BUMP_BR_PIN = PIN6,
+    BUMP_BL_PIN = PIN6,
+    BUMP_BR_PIN = PIN5,
     BUMP_FR_PIN = PIN7,
     BUMP_FL_PIN = PIN8,
 

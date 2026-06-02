@@ -5,14 +5,7 @@
 #ifndef CONFIGURE_H
 #define CONFIGURE_H
 
-#define USE_TATTLETALE_DISABLED
-
-/* No battery sense on this robot: skip undervoltage lockout in AD.c */
-#define IGNORE_BATTERY
-
-/* When running this project as a standalone shootball test harness,
- * don't rely on the top-level HSM being present. */
-#define SHOOT_BALL_TEST_NO_HSM
+// #define USE_TATTLETALE
 
 /****************************************************************************/
 

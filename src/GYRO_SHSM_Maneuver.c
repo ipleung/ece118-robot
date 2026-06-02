@@ -133,6 +133,7 @@ ES_Event RunSHSM_Maneuver(ES_Event ThisEvent) {
                     Drive_SetMecanum(-100, -650, 0);
 
                     uint32_t RightMS = LeftMS > 500 ? LeftMS - 500 : 0;
+                    RightMS = (RightMS * 2) / 3;
                     if (RightMS == 0)
                         TRANSITION_TO(DriftRight, ES_NO_EVENT);
                     else

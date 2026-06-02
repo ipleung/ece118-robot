@@ -39,6 +39,7 @@ ES_Event RunSHSM_AlignISZ(ES_Event ThisEvent) {
         case InitPState:
             if (ThisEvent.EventType != ES_EXIT) {
                 OBJS_Cleared = 0;
+                UpdateMinCrossingValue();
                 TRANSITION_TO(MoveOutCorner, ES_NO_EVENT);
             }
             break;

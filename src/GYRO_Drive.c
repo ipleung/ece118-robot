@@ -21,6 +21,7 @@
 #define FR_IN2_TRIS   PORTY05_TRIS
 #define FR_IN2_LAT    PORTY05_LAT
 
+
 #define BL_IN1_TRIS   PORTZ08_TRIS
 #define BL_IN1_LAT    PORTZ08_LAT
 #define BL_IN2_TRIS   PORTZ07_TRIS
@@ -190,8 +191,8 @@ void Drive_SetWheel(uint8_t wheelNum, int16_t speed) {
 //}
 
 void Drive_SetMecanum(int16_t y, int16_t x, int16_t spin) {
-    x = x;
-    y = -y;
+    // x = x;
+    // y = -y;
     int16_t fl = y + x + spin;
     int16_t fr = y - x - spin;
     int16_t bl = y - x + spin;

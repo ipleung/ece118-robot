@@ -15,7 +15,7 @@
 #undef PRINT_OUTPUT
 #endif
 
-//#define PRINT_DEBUG
+// #define PRINT_DEBUG
 
 
 
@@ -31,9 +31,10 @@ static uint32_t lastSampleTime = 0;
 
 static float lerpVals[4] = {0, 0, 0, 0};
 static float prevLerpVals[4] = {0, 0, 0, 0};
-static float scales[4] = {1, 5, 0, 0};
+static float scales[4] = {1, 1, 0, 0};
 static float lerpRate = 0.1;
-static float minCrossingValue = 25.f; // 30 when close
+static float minCrossingValue = 10.f; // 30 when close
+static float minCrossingValueFar = 3.f; // 30 when close
 static uint8_t beaconDetected = 0;
 
 
@@ -43,10 +44,10 @@ static int crossedCW = 0;
 static BeaconDir_t beaconLastSeen = BeaconOnRight;
 
 
-#define AD_PORTV3 (1<<0)
-#define AD_PORTV4 (1<<1)
-#define AD_PORTV5 (1<<2)
-#define AD_PORTV6 (1<<3)
+//#define AD_PORTV3 (1<<2)
+//#define AD_PORTV4 (1<<3)
+//#define AD_PORTV5 (1<<4)
+//#define AD_PORTV6 (1<<5)
 
 uint8_t InitEventChecker(void) {
     return 0;
@@ -199,10 +200,10 @@ uint8_t SampleADCPins() {
 
     if (!AD_IsNewDataReady()) return 0;
 
-    buff0[buffIDX] = AD_ReadADPin(AD_PORTV3);
-    buff1[buffIDX] = AD_ReadADPin(AD_PORTV4);
+    buff0[buffIDX] = AD_ReadADPin(AD_PORTV6);
+    buff1[buffIDX] = AD_ReadADPin(AD_PORTV8);
     buff2[buffIDX] = AD_ReadADPin(AD_PORTV5);
-    buff3[buffIDX] = AD_ReadADPin(AD_PORTV6);
+    buff3[buffIDX] = AD_ReadADPin(AD_PORTV7);
     buffIDX++;
 
     if (buffIDX != buffSIZE) return 0;
@@ -288,5 +289,10 @@ uint8_t SampleADCPins() {
 
 
 
+    return 0;
+}
+
+uint8_t UpdateMinCrossingValue() {
+    minCrossingValue = minCrossingValueFar;
     return 0;
 }

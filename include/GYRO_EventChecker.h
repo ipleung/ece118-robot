@@ -21,4 +21,6 @@ uint8_t SampleADCPins(void);
 
 uint8_t CheckDriveKeys(void);
 
+uint8_t UpdateMinCrossingValue();
+
 #endif
