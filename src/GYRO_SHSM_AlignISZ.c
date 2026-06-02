@@ -79,8 +79,8 @@ ES_Event RunSHSM_AlignISZ(ES_Event ThisEvent) {
                     break;
             }
             break;
-
         case WaitShootDone:
+        // can modify this state to make micro-adjustments to motors to get better alignment in ISZ
             if (ThisEvent.EventType == SHOOT_BALL_DONE) {
                 TRANSITION_TO(Done, ES_NO_EVENT);
             }
