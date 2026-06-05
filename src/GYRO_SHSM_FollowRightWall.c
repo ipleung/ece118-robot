@@ -30,7 +30,7 @@ static const char* StateNames[] = {
 
 
 static SHSM_State_t CurrentState = InitPState;
-WallSide_t WallSide = LeftWall;
+WallSide_t WallSide = RightWall;
 
 void InitSHSM_FollowRightWall() {
     CurrentState = InitPState;
