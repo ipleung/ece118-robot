@@ -62,7 +62,7 @@ ES_Event RunSHSM_Maneuver(ES_Event ThisEvent) {
             switch (ThisEvent.EventType) {
                 case ES_ENTRY:
                     Drive_SetMecanum(-50, 1000, 0);
-                    ES_Timer_InitTimer(MAIN_TIMER, 3000);
+                    ES_Timer_InitTimer(MAIN_TIMER, 2250);
 
                     break;
 
@@ -87,7 +87,7 @@ ES_Event RunSHSM_Maneuver(ES_Event ThisEvent) {
             switch (ThisEvent.EventType) {
                 case ES_ENTRY:
                     Drive_SetMecanum(-50, -1000, -50);
-                    ES_Timer_InitTimer(MAIN_TIMER, 3000);
+                    ES_Timer_InitTimer(MAIN_TIMER, 2250);
 
                     break;
 

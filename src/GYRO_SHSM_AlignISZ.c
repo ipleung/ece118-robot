@@ -52,7 +52,7 @@ ES_Event RunSHSM_AlignISZ(ES_Event ThisEvent) {
                             Drive_SetMecanum(1000, -1000, 0);
                             break;
                     }
-                    ES_Timer_InitTimer(MAIN_TIMER, 1600);
+                    ES_Timer_InitTimer(MAIN_TIMER, 1200);
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 
@@ -96,7 +96,7 @@ ES_Event RunSHSM_AlignISZ(ES_Event ThisEvent) {
             switch (ThisEvent.EventType) {
                 case ES_ENTRY:
                     Drive_Stop();
-                    ES_Timer_InitTimer(MAIN_TIMER, 3000);
+                    ES_Timer_InitTimer(MAIN_TIMER, 2250);
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
                 case ES_TIMEOUT:

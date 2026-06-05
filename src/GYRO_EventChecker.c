@@ -41,7 +41,7 @@ BeaconDir_t beaconLastSeen = BeaconOnRight;
 
 uint8_t InitEventChecker() {
     AD_AddPins(AD_PORTV5 | AD_PORTV6 | AD_PORTV7 | AD_PORTV8);
-    //    ES_Timer_InitTimer(ADC_TIMER, 100);
+    //    ES_Timer_InitTimer(ADC_TIMER, 75);
 
     return 0;
 }

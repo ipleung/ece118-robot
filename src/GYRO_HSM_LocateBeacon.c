@@ -53,7 +53,7 @@ ES_Event RunSHSM_LocateBeacon(ES_Event ThisEvent) {
 
                 case ES_ENTRY:
                     Drive_SetMecanum(0, 0, -1000);
-                    ES_Timer_InitTimer(MAIN_TIMER, 5000);
+                    ES_Timer_InitTimer(MAIN_TIMER, 3750);
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 
@@ -61,19 +61,19 @@ ES_Event RunSHSM_LocateBeacon(ES_Event ThisEvent) {
                     if (ThisEvent.EventParam == MAIN_TIMER) {
                         Drive_SetMecanum(0, 0, RotateDir == 0 ? 1000 : -1000);
                         RotateDir = 1 - RotateDir;
-                        ES_Timer_InitTimer(MAIN_TIMER, 5000);
+                        ES_Timer_InitTimer(MAIN_TIMER, 3750);
                         ThisEvent.EventType = ES_NO_EVENT;
                     }
                     // do something
                     break;
 
                 case BEACON_DETECTED:
-                    ES_Timer_InitTimer(MAIN_TIMER, 5000);
+                    ES_Timer_InitTimer(MAIN_TIMER, 3750);
                     Drive_SetMecanum(0, 0, ThisEvent.EventParam == BeaconOnRight ? 800 : -800);
                     break;
 
                 case BEACON_LOST:
-                    ES_Timer_InitTimer(MAIN_TIMER, 5000);
+                    ES_Timer_InitTimer(MAIN_TIMER, 3750);
                     Drive_SetMecanum(0, 0, ThisEvent.EventParam == BeaconOnRight ? 1000 : 1000);
 
                     break;
@@ -89,7 +89,7 @@ ES_Event RunSHSM_LocateBeacon(ES_Event ThisEvent) {
             switch (ThisEvent.EventType) {
                 case ES_ENTRY:
                     Drive_SetMecanum(0, 0, -1000);
-                    ES_Timer_InitTimer(MAIN_TIMER, 1000);
+                    ES_Timer_InitTimer(MAIN_TIMER, 750);
                     break;
                 case ES_TIMEOUT:
                     TRANSITION_TO(Done, ES_NO_EVENT);
