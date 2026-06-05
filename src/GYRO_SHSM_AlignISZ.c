@@ -75,7 +75,7 @@ ES_Event RunSHSM_AlignISZ(ES_Event ThisEvent) {
                     break;
 
                 case BEACON_DETECTED:
-                    Drive_SetMecanum(0, 0, ThisEvent.EventParam == BeaconOnRight ? 800 : -800);
+                    Drive_SetMecanum(0, 0, ThisEvent.EventParam == BeaconOnRight ? 750 : -750);
                     break;
 
                 case BEACON_LOST:
@@ -83,11 +83,35 @@ ES_Event RunSHSM_AlignISZ(ES_Event ThisEvent) {
                     break;
 
                 case BEACON_CROSSED:
-                    TRANSITION_TO(Done, ES_NO_EVENT);
+                    PostShootBall((ES_Event) {
+                        SHOOT_BALL, 0
+                    });
+                    TRANSITION_TO(Shoot, ES_NO_EVENT);
                     break;
             }
             break;
 
+        case Shoot:
+            switch (ThisEvent.EventType) {
+                case ES_ENTRY:
+                    Drive_SetMecanum(0, 0, 0);
+                    ES_Timer_InitTimer(MAIN_TIMER, 1600);
+                    ThisEvent.EventType = ES_NO_EVENT;
+                    break;
+                case ES_TIMEOUT:
+                    if (ThisEvent.EventParam == MAIN_TIMER) {
+                        if (beaconLastSeen == BeaconOnRight) {
+                            Drive_SetMecanum(0, 0, 500);
+                        } else if (beaconLastSeen == BeaconOnLeft) {
+                            Drive_SetMecanum(0, 0, -500);
+                        }
+                        ES_Timer_InitTimer(MAIN_TIMER, 1600);
+                    }
+                    break;
+                case SHOOT_PERIOD_TIMER:
+                    TRANSITION_TO(Done, ES_NO_EVENT);
+                    break;
+            }
         case Done:
 
             if (ThisEvent.EventType == ES_ENTRY)

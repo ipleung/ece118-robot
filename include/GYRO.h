@@ -5,6 +5,7 @@
 #include <GYRO_Drive.h>
 #include <GYRO_TapeService.h>
 #include <GYRO_Eventchecker.h>
+#include "GYRO_ShootBall.h"
 #include <GYRO_EyesService.h>
 #include <GYRO_Tests.h>
 

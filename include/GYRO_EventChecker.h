@@ -15,6 +15,8 @@ typedef enum {
     IR_Left_10
 } IRSensor_t;
 
+extern BeaconDir_t beaconLastSeen;
+
 uint8_t InitEventChecker();
 
 uint8_t SampleADCPins();

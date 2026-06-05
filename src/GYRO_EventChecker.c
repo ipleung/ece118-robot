@@ -36,7 +36,7 @@ static uint8_t beaconDetected = 0;
 
 
 static int crossedCW = 0;
-static BeaconDir_t beaconLastSeen = BeaconOnRight;
+BeaconDir_t beaconLastSeen = BeaconOnRight;
 
 
 uint8_t InitEventChecker() {
