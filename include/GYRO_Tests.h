@@ -13,7 +13,7 @@ void TestDriving();
 // Prevent the bot from moving and log sensor events
 //#define TEST_SENSORS
 
-#define FIRST_STATE FollowRightWall
+#define FIRST_STATE LocateBeacon
 
 #ifdef TEST_SENSORS
 #undef FIRST_STATE
