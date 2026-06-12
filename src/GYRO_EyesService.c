@@ -64,67 +64,68 @@ static uint32_t lastSampleTime = 0;
 #define AD_PORTV4 (1<<1)
 #define AD_PORTV5 (1<<2)
 #define AD_PORTV6 (1<<3)
-
-void SampleADCPins() {
-    uint32_t sampleTime = ES_Timer_GetTime();
-    if (sampleTime - lastSampleTime > 10000) { // equilivant to 8khz
-        // only print 1/100 slow samples to not cause crash
-        if (sampleTime % 100 == 67) printf("SLOW ADC SAMPLE!\n");
-    } 
-    lastSampleTime = sampleTime;
-    
-    if (!AD_IsNewDataReady()) return;
-
-    buff0[buffIDX] = AD_ReadADPin(AD_PORTV3);
-    buff1[buffIDX] = AD_ReadADPin(AD_PORTV4);
-    buff2[buffIDX] = AD_ReadADPin(AD_PORTV5);
-    buff3[buffIDX] = AD_ReadADPin(AD_PORTV6);
-    buffIDX++;
-
-    if (buffIDX != buffSIZE) return;
-
-    // buffers are full calculate magnitudes
-#ifdef PRINT_OUTPUT
-    printf("%c", 0x03);
-#endif
-    
-    for (int sensorIDX = 0; sensorIDX < 2; sensorIDX++) {
-        uint16_t* sensorBuff = buff + buffSIZE * sensorIDX;
-
-        float A_sum = 0;
-        for (int i = 0; i < buffSIZE; i++) A_sum += sensorBuff[i];
-        A_sum /= buffSIZE;
-
-        float A_sin = 0;
-        float A_cos = 0;
-        float sinVals[4] = {0, 1, 0, -1};
-        float cosVals[4] = {1, 0, -1, 0};
-
-
-        for (int i = 0; i < buffSIZE; i++) {
-            float val = sensorBuff[i] - A_sum;
-            A_sin += val * sinVals[i & 0x3];
-            A_cos += val * cosVals[i & 0x3];
-        }
-
-        A_sin = 2.0f * A_sin / buffSIZE;
-        A_cos = 2.0f * A_cos / buffSIZE;
-
-        float A = sqrtf(A_sin * A_sin + A_cos * A_cos);
-
-        uint8_t *floatBytes = (uint8_t *) & A;
-        
-        eyeVals[sensorIDX] = A;
-        
-#ifdef PRINT_OUTPUT
-        printf("%c%c%c%c", floatBytes[0], floatBytes[1], floatBytes[2], floatBytes[3]);
-#endif
-    }
-
-#ifdef PRINT_OUTPUT
-    printf("%c", 0xFC);
-#endif
-    
-    buffIDX = 0;
-
-}
+//
+//uint8_t SampleADCPins() {
+//    uint32_t sampleTime = ES_Timer_GetTime();
+//    if (sampleTime - lastSampleTime > 10000) { // equilivant to 8khz
+//        // only print 1/100 slow samples to not cause crash
+//        if (sampleTime % 100 == 67) printf("SLOW ADC SAMPLE!\n");
+//    } 
+//    lastSampleTime = sampleTime;
+//    
+//    if (!AD_IsNewDataReady()) return;
+//
+//    buff0[buffIDX] = AD_ReadADPin(AD_PORTV3);
+//    buff1[buffIDX] = AD_ReadADPin(AD_PORTV4);
+//    buff2[buffIDX] = AD_ReadADPin(AD_PORTV5);
+//    buff3[buffIDX] = AD_ReadADPin(AD_PORTV6);
+//    buffIDX++;
+//
+//    if (buffIDX != buffSIZE) return;
+//
+//    // buffers are full calculate magnitudes
+//#ifdef PRINT_OUTPUT
+//    printf("%c", 0x03);
+//#endif
+//    
+//    for (int sensorIDX = 0; sensorIDX < 2; sensorIDX++) {
+//        uint16_t* sensorBuff = buff + buffSIZE * sensorIDX;
+//
+//        float A_sum = 0;
+//        for (int i = 0; i < buffSIZE; i++) A_sum += sensorBuff[i];
+//        A_sum /= buffSIZE;
+//
+//        float A_sin = 0;
+//        float A_cos = 0;
+//        float sinVals[4] = {0, 1, 0, -1};
+//        float cosVals[4] = {1, 0, -1, 0};
+//
+//
+//        for (int i = 0; i < buffSIZE; i++) {
+//            float val = sensorBuff[i] - A_sum;
+//            A_sin += val * sinVals[i & 0x3];
+//            A_cos += val * cosVals[i & 0x3];
+//        }
+//
+//        A_sin = 2.0f * A_sin / buffSIZE;
+//        A_cos = 2.0f * A_cos / buffSIZE;
+//
+//        float A = sqrtf(A_sin * A_sin + A_cos * A_cos);
+//
+//        uint8_t *floatBytes = (uint8_t *) & A;
+//        
+//        eyeVals[sensorIDX] = A;
+//        
+//#ifdef PRINT_OUTPUT
+//        printf("%c%c%c%c", floatBytes[0], floatBytes[1], floatBytes[2], floatBytes[3]);
+//#endif
+//    }
+//
+//#ifdef PRINT_OUTPUT
+//    printf("%c", 0xFC);
+//#endif
+//    
+//    buffIDX = 0;
+//
+//    return 0;
+//}

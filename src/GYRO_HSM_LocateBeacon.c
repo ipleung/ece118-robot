@@ -13,41 +13,29 @@
 #include "ES_Framework.h"
 #include <stdio.h>
 
-// Speed and Timing Constants
-#define SPIN_SPEED 1000
-#define BACK_SPEED 1000
-
-#define BEACON_STUB_MS 2000 /* Temporary fake beacon delay */
-
-#define BACKUP_TIMER 4
-#define BACKUP_DURATION_MS 800 /* Duration to back away from beacon */
-
-#define FAKE_BEACON
-
-#define SKIP_LOCATE_BEACON
+#define BEACON_SPIN_TIME 50000
 
 typedef enum {
     InitPState,
     TurnTowardsBeacon,
+    Rotate90,
     Done
 } HSM_State_t;
 
 static const char *StateNames[] = {
     "InitPSubState",
     "TurnTowardsBeacon",
+    "Rotate90",
     "Done"
 };
 
 static HSM_State_t CurrentState = InitPState;
 
-ES_Event RunSHSM_LocateBeacon(ES_Event ThisEvent) {
+static int RotateDir = 0;
 
-#ifdef SKIP_LOCATE_BEACON
-    if (ThisEvent.EventType == ES_ENTRY)
-        return (ES_Event) {
-        SHSM_DONE, 0
-    };
-#endif
+ES_Event RunSHSM_LocateBeacon(ES_Event ThisEvent) {
+    PRINT_TRACE();
+
 
     uint8_t makeTransition = FALSE;
     HSM_State_t nextState;
@@ -64,28 +52,48 @@ ES_Event RunSHSM_LocateBeacon(ES_Event ThisEvent) {
             switch (ThisEvent.EventType) {
 
                 case ES_ENTRY:
-                    Drive_SetMecanum(0, 0, SPIN_SPEED);
-                    printf("JIT\n");
-                    ES_Timer_InitTimer(BEACON_STUB_TIMER, BEACON_STUB_MS);
+                    Drive_SetMecanum(0, 0, -1000);
+                    ES_Timer_InitTimer(MAIN_TIMER, 3600);
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
 
                 case ES_TIMEOUT:
-                    if (ThisEvent.EventParam != BEACON_STUB_TIMER)
-                        TRANSITION_TO(BEACON_CROSSED, ES_NO_EVENT);
+                    if (ThisEvent.EventParam == MAIN_TIMER) {
+                        LowerBeaconThresh();
+                        Drive_SetMecanum(0, 0, RotateDir == 0 ? 1000 : -1000);
+                        RotateDir = 1 - RotateDir;
+                        ES_Timer_InitTimer(MAIN_TIMER, 3600);
+                        ThisEvent.EventType = ES_NO_EVENT;
+                    }
                     // do something
                     break;
 
-                case BEACON_CROSSED:
-                    nextState = Done;
-                    makeTransition = TRUE;
-                    ThisEvent.EventType = ES_NO_EVENT;
+                case BEACON_DETECTED:
+                    ES_Timer_InitTimer(MAIN_TIMER, 3600);
+                    Drive_SetMecanum(0, 0, ThisEvent.EventParam == BeaconOnRight ? 800 : -800);
                     break;
 
-                case ES_EXIT:
-                    ES_Timer_StopTimer(BEACON_STUB_TIMER);
-                    Drive_Stop();
-                    ThisEvent.EventType = ES_NO_EVENT;
+                case BEACON_LOST:
+                    ES_Timer_InitTimer(MAIN_TIMER, 3600);
+                    Drive_SetMecanum(0, 0, ThisEvent.EventParam == BeaconOnRight ? 1000 : 1000);
+
+                    break;
+
+                case BEACON_CROSSED:
+                    TRANSITION_TO(Rotate90, ES_NO_EVENT);
+                    break;
+
+            }
+            break;
+
+        case Rotate90:
+            switch (ThisEvent.EventType) {
+                case ES_ENTRY:
+                    Drive_SetMecanum(0, 0, -1000);
+                    ES_Timer_InitTimer(MAIN_TIMER, 750);
+                    break;
+                case ES_TIMEOUT:
+                    TRANSITION_TO(Done, ES_NO_EVENT);
                     break;
             }
             break;
@@ -103,14 +111,10 @@ ES_Event RunSHSM_LocateBeacon(ES_Event ThisEvent) {
 
     // Execute transition cleanly if flagged
     if (makeTransition) {
-        printf("F\n");
-        fflush(stdout);
-        // Execute Exit actions of current state safely without recursion
+        Drive_Stop();
+        ES_Timer_StopTimer(MAIN_TIMER);
         RunSHSM_LocateBeacon(EXIT_EVENT);
-        printf("G\n");
-        fflush(stdout);
         CurrentState = nextState;
-        // Execute Entry actions of next state
         RunSHSM_LocateBeacon(ENTRY_EVENT);
     }
 

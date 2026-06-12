@@ -7,6 +7,7 @@
 #include <stdint.h>
 
 
+
 ///////////////////////////
 // HSM Service functions //
 ///////////////////////////
@@ -37,11 +38,15 @@ ES_Event RunSHSM_FollowFrontWall(ES_Event ThisEvent);
 // Follow Right Wall //
 ///////////////////////
 
+void InitSHSM_FollowRightWall();
+
 ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent);
 
 //////////////
 // Maneuver //
 //////////////
+
+void InitSHSM_Maneuver();
 
 ES_Event RunSHSM_Maneuver(ES_Event ThisEvent);
 
@@ -49,6 +54,13 @@ ES_Event RunSHSM_Maneuver(ES_Event ThisEvent);
 //
 //uint8_t  InitFollowAvoidObjectSubHSM(void);
 //ES_Event RunFollowAvoidObjectSubHSM(ES_Event ThisEvent);
+
+
+////////////////////////
+// Line Up In the ISZ //
+////////////////////////
+
+ES_Event RunSHSM_AlignISZ(ES_Event ThisEvent);
 
 ////////////////////////
 // Launch Steel Balls //

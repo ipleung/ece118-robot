@@ -26,6 +26,9 @@ static const char *StateNames[] = {
 static SHSM_State_t CurrentState = InitPState;
 
 ES_Event RunSHSM_FollowFrontWall(ES_Event ThisEvent) {
+    PRINT_TRACE();
+
+
     uint8_t makeTransition = FALSE;
     SHSM_State_t nextState;
 
@@ -44,7 +47,7 @@ ES_Event RunSHSM_FollowFrontWall(ES_Event ThisEvent) {
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
                 case TAPE_DETECTED:
-                    if (ThisEvent.EventParam == TAPE_BR)
+                    if (ThisEvent.EventParam == TAPE_R)
                         TRANSITION_TO(CrabRight, ES_NO_EVENT);
                     break;
             }
@@ -67,7 +70,7 @@ ES_Event RunSHSM_FollowFrontWall(ES_Event ThisEvent) {
             break;
 
         case Done:
-             if (ThisEvent.EventType == ES_ENTRY) {
+            if (ThisEvent.EventType == ES_ENTRY) {
 
                 PostHSM((ES_Event) {
                     SHSM_DONE, 0

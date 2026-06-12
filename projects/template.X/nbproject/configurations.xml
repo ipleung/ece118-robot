@@ -33,6 +33,8 @@
       <itemPath>../../include/GYRO_EventChecker.h</itemPath>
       <itemPath>../../ece118-library/include/roach.h</itemPath>
       <itemPath>../../include/GYRO_SHSM_FollowTopWall.h</itemPath>
+      <itemPath>../../include/GYRO_Tests.h</itemPath>
+      <itemPath>../../include/GYRO_ShootBall.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -67,6 +69,7 @@
         <itemPath>../../src/GYRO_HSM_AlignFrontWall.c</itemPath>
         <itemPath>../../src/GYRO_SHSM_FollowRightWall.c</itemPath>
         <itemPath>../../src/GYRO_SHSM_Maneuver.c</itemPath>
+        <itemPath>../../src/GYRO_SHSM_AlignISZ.c</itemPath>
       </logicalFolder>
       <itemPath>../../ece118-library/src/AD.c</itemPath>
       <itemPath>../../ece118-library/src/BOARD.c</itemPath>
@@ -88,6 +91,8 @@
       <itemPath>../../src/GYRO_EventChecker.c</itemPath>
       <itemPath>../../src/GYRO.c</itemPath>
       <itemPath>../../src/GYRO_EyesService.c</itemPath>
+      <itemPath>../../ece118-library/include/GYRO_Tests.c</itemPath>
+      <itemPath>../../src/GYRO_ShootBall.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>

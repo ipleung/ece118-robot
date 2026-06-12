@@ -13,8 +13,7 @@
  *   FindFrontEdge ... FindGoal  (stubs)
  */
 
-#include "GYRO_HSM.h"
-
+#include "GYRO.h"
 #include "BOARD.h"
 #include "ES_Configure.h"
 #include "ES_Framework.h"
@@ -26,7 +25,7 @@ typedef enum {
     FollowFrontWall = 3,
     FollowRightWall = 4,
     Maneuver = 5,
-    InISZ = 6,
+    AlignISZ = 6,
     Done = 7,
 } HSM_State_t;
 
@@ -37,7 +36,7 @@ static const char *StateNames[] = {
     "FollowFrontWall",
     "FollowRightWall",
     "Maneuver",
-    "InISZ",
+    "AlignISZ",
     "Done"
 };
 
@@ -47,6 +46,9 @@ static uint8_t MyPriority;
 uint8_t InitHSM(uint8_t Priority) {
     MyPriority = Priority;
     CurrentState = InitPState;
+    InitEventChecker();
+
+
     if (ES_PostToService(MyPriority, INIT_EVENT) == TRUE) {
         return TRUE;
     }
@@ -58,6 +60,9 @@ uint8_t PostHSM(ES_Event ThisEvent) {
 }
 
 ES_Event RunHSM(ES_Event ThisEvent) {
+    PRINT_TRACE();
+
+
     uint8_t makeTransition = FALSE;
     HSM_State_t nextState;
 
@@ -66,11 +71,11 @@ ES_Event RunHSM(ES_Event ThisEvent) {
     if (ThisEvent.EventType == HSM_TRANSITION) {
         TRANSITION_TO((HSM_State_t) ThisEvent.EventParam, ES_NO_EVENT);
     }
-    
+
     switch (CurrentState) {
         case InitPState:
             if (ThisEvent.EventType == ES_INIT) {
-                TRANSITION_TO(AlignFrontWall, ES_NO_EVENT);
+                TRANSITION_TO(FIRST_STATE, ES_NO_EVENT);
             }
             break;
 
@@ -90,8 +95,6 @@ ES_Event RunHSM(ES_Event ThisEvent) {
 
         case FollowFrontWall:
             ThisEvent = RunSHSM_FollowFrontWall(ThisEvent);
-
-            printf("HERE in HSM and %d\n", ThisEvent.EventType == SHSM_DONE);
             fflush(stdout);
 
             if (ThisEvent.EventType == SHSM_DONE) {
@@ -100,21 +103,44 @@ ES_Event RunHSM(ES_Event ThisEvent) {
             break;
 
         case FollowRightWall:
-            ThisEvent = RunSHSM_FollowRightWall(ThisEvent);
+
+            switch (ThisEvent.EventType) {
+                case ES_ENTRY:
+                    InitSHSM_FollowRightWall();
+                    ThisEvent = RunSHSM_FollowRightWall(ThisEvent);
+                    break;
+                case SHSM_DONE:
+                    TRANSITION_TO(AlignISZ, ES_NO_EVENT);
+                    break;
+                default:
+                    ThisEvent = RunSHSM_FollowRightWall(ThisEvent);
+                    break;
+            }
+
+            break;
+
+        case Maneuver:
+            switch (ThisEvent.EventType) {
+                case ES_ENTRY:
+                    InitSHSM_Maneuver();
+                    ThisEvent = RunSHSM_Maneuver(ThisEvent);
+                    break;
+                case SHSM_DONE:
+                    TRANSITION_TO(FollowRightWall, ES_NO_EVENT);
+                    break;
+                default:
+                    ThisEvent = RunSHSM_Maneuver(ThisEvent);
+                    break;
+            }
+            break;
+
+        case AlignISZ:
+            ThisEvent = RunSHSM_AlignISZ(ThisEvent);
 
             if (ThisEvent.EventType == SHSM_DONE) {
                 TRANSITION_TO(Done, ES_NO_EVENT);
             }
             break;
-
-        case Maneuver:
-            ThisEvent = RunSHSM_Maneuver(ThisEvent);
-
-            if (ThisEvent.EventType == SHSM_DONE) {
-                TRANSITION_TO(FollowRightWall, ES_NO_EVENT);
-            }
-            break;
-
         case Done:
             ThisEvent.EventType = ES_NO_EVENT;
             break;

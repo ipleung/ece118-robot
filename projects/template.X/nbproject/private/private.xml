@@ -3,15 +3,7 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/niccl/OneDrive/Documents/UCSC/Mech/ece118-robot/include/GYRO.h</file>
-            <file>file:/C:/Users/niccl/OneDrive/Documents/UCSC/Mech/ece118-robot/src/GYRO_HSM_FollowFrontWall.c</file>
-            <file>file:/C:/Users/niccl/OneDrive/Documents/UCSC/Mech/ece118-robot/src/GYRO_SHSM_FollowRightWall.c</file>
-            <file>file:/C:/Users/niccl/OneDrive/Documents/UCSC/Mech/ece118-robot/src/GYRO_HSM_AlignFrontWall.c</file>
-            <file>file:/C:/Users/niccl/OneDrive/Documents/UCSC/Mech/ece118-robot/ece118-library/include/ES_Events.h</file>
-            <file>file:/C:/Users/niccl/OneDrive/Documents/UCSC/Mech/ece118-robot/include/ES_Configure.h</file>
-            <file>file:/C:/Users/niccl/OneDrive/Documents/UCSC/Mech/ece118-robot/include/GYRO_HSM.h</file>
-            <file>file:/C:/Users/niccl/OneDrive/Documents/UCSC/Mech/ece118-robot/src/GYRO_HSM_LocateBeacon.c</file>
-            <file>file:/C:/Users/niccl/OneDrive/Documents/UCSC/Mech/ece118-robot/src/GYRO_HSM.c</file>
+            <file>file:/Users/user0/MPLABXProjects/ece118-robot/src/GYRO_SHSM_AlignISZ.c</file>
         </group>
     </open-files>
 </project-private>

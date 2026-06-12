@@ -5,7 +5,7 @@
 #ifndef CONFIGURE_H
 #define CONFIGURE_H
 
-#define USE_TATTLETALE
+//#define USE_TATTLETALE
 
 /****************************************************************************/
 
@@ -29,13 +29,18 @@ typedef enum {
     TAPE_DETECTED,
     TAPE_LOST,
 
-    // bump
+    /* bump */ 
     BUMP_PRESSED,
     BUMP_LOST,
 
     /* beacon (stubbed inside FindStartSubHSM for now) */
     BEACON_CROSSED,
+    BEACON_DETECTED,
     BEACON_LOST,
+
+    /* shoot-ball service */
+    SHOOT_BALL,
+    SHOOT_BALL_DONE,
 
     /* HSM completion events */
     SHSM_DONE,
@@ -61,7 +66,8 @@ static const char *EventNames[] __attribute__((unused)) = {
     "TAPE_LOST",
     "BUMP_PRESSED",
     "BUMP_LOST",
-    "BEACON_FOUND",
+    "BEACON_CROSSED",
+    "BEACON_DETECTED",
     "BEACON_LOST",
     "SHSM_DONE",
     "HSM_TRANSITION",
@@ -70,7 +76,7 @@ static const char *EventNames[] __attribute__((unused)) = {
 
 /****************************************************************************/
 #define EVENT_CHECK_HEADER <GYRO.h>
-#define EVENT_CHECK_LIST
+#define EVENT_CHECK_LIST SampleADCPins
 
 /****************************************************************************/
 /* Timer wiring
@@ -91,9 +97,9 @@ static const char *EventNames[] __attribute__((unused)) = {
 #define TIMER5_RESP_FUNC PostHSM
 #define TIMER6_RESP_FUNC PostHSM
 #define TIMER7_RESP_FUNC PostGyrosEyes
-#define TIMER8_RESP_FUNC TIMER_UNUSED
-#define TIMER9_RESP_FUNC TIMER_UNUSED
-#define TIMER10_RESP_FUNC TIMER_UNUSED
+#define TIMER8_RESP_FUNC PostShootBall
+#define TIMER9_RESP_FUNC PostShootBall
+#define TIMER10_RESP_FUNC PostShootBall
 #define TIMER11_RESP_FUNC PostHSM
 #define TIMER12_RESP_FUNC PostHSM
 #define TIMER13_RESP_FUNC TIMER_UNUSED
@@ -101,15 +107,26 @@ static const char *EventNames[] __attribute__((unused)) = {
 #define TIMER15_RESP_FUNC TIMER_UNUSED
 
 #define TAPE_SAMPLE_TIMER 1
+#define ADC_TIMER 2
+
 #define BEACON_STUB_TIMER 3
+
 #define GYROS_EYES_TIMER 7
+
+/* Timers dedicated to the shoot-ball FSM (wired to PostShootBall in ES_Configure.h) */
+#define SHOOT_MAIN_TIMER 8
+#define SHOOT_SECOND_TIMER 9
+#define SHOOT_PERIOD_TIMER 10
+
 #define MAIN_TIMER 11
 #define SECOND_TIMER 12
+#define ISZ_TOGGLE_FEED 14
+
 
 
 /****************************************************************************/
 #define MAX_NUM_SERVICES 8
-#define NUM_SERVICES 3
+#define NUM_SERVICES 4
 
 /* slot 0 - keyboard, lowest priority */
 #define SERV_0_HEADER "ES_KeyboardInput.h"
@@ -134,9 +151,9 @@ static const char *EventNames[] __attribute__((unused)) = {
 #endif
 
 #if NUM_SERVICES > 3
-#define SERV_3_HEADER "GYRO_EyesService.h"
-#define SERV_3_INIT InitGyrosEyes
-#define SERV_3_RUN RunGyrosEyes
+#define SERV_3_HEADER "GYRO_ShootBall.h"
+#define SERV_3_INIT InitShootBall
+#define SERV_3_RUN RunShootBall
 #define SERV_3_QUEUE_SIZE 3
 #endif
 #if NUM_SERVICES > 4

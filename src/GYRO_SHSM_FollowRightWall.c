@@ -7,9 +7,12 @@
 
 typedef enum {
     InitPState,
-    ArcCW,
-    ArcCCW,
-    Reverse,
+    Right_ArcCW,
+    Right_ArcCCW,
+    Right_Reverse,
+    Left_ArcCW,
+    Left_ArcCCW,
+    Left_Reverse,
     Done,
 
 } SHSM_State_t;
@@ -19,50 +22,66 @@ static const char* StateNames[] = {
     "ArcCW",
     "ArcCCW",
     "Reverse",
+    "Left_ArcCW",
+    "Left_ArcCCW",
+    "Left_Reverse",
     "Done"
 };
 
+
 static SHSM_State_t CurrentState = InitPState;
+WallSide_t WallSide = RightWall;
+
+void InitSHSM_FollowRightWall() {
+    CurrentState = InitPState;
+
+    printf("WallSide = %d\n", WallSide);
+    fflush(stdout);
+}
 
 ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
+    PRINT_TRACE();
+
+
     uint8_t makeTransition = FALSE;
     SHSM_State_t nextState;
 
-    ES_Tattle();
-
-    if (ThisEvent.EventType == BUMP_PRESSED) {
-        uint16_t eventParam = ThisEvent.EventParam;
-
-    }
-
-
     switch (CurrentState) {
         case InitPState:
-            if (ThisEvent.EventType != ES_EXIT) {
-                TRANSITION_TO(Done, ES_NO_EVENT);
-                printf("ENTERED INTO DONE\n");
-                fflush(stdout);
-
-                if (TapeService_IsOnTape(TAPE_B))
-                    TRANSITION_TO(ArcCW, ES_NO_EVENT);
-                else if (TapeService_IsOnTape(TAPE_FR))
-                    TRANSITION_TO(ArcCCW, ES_NO_EVENT);
-                else
-                    TRANSITION_TO(Reverse, ES_NO_EVENT);
+            switch (WallSide) {
+                case RightWall: // Right Wall
+                    if (ThisEvent.EventType != ES_EXIT) {
+                        if (TapeService_IsOnTape(TAPE_B))
+                            TRANSITION_TO(Right_ArcCW, ES_NO_EVENT);
+                        else if (TapeService_IsOnTape(TAPE_FR))
+                            TRANSITION_TO(Right_ArcCCW, ES_NO_EVENT);
+                        else
+                            TRANSITION_TO(Right_Reverse, ES_NO_EVENT);
+                    }
+                    break;
+                case LeftWall: // Left Wall
+                    if (ThisEvent.EventType != ES_EXIT) {
+                        if (TapeService_IsOnTape(TAPE_B))
+                            TRANSITION_TO(Left_ArcCCW, ES_NO_EVENT);
+                        else if (TapeService_IsOnTape(TAPE_FL))
+                            TRANSITION_TO(Left_ArcCW, ES_NO_EVENT);
+                        else
+                            TRANSITION_TO(Left_Reverse, ES_NO_EVENT);
+                    }
+                    break;
             }
+
             break;
 
-        case ArcCW:
+        case Right_ArcCW:
             switch (ThisEvent.EventType) {
                 case ES_ENTRY:
-                    printf("ARC CW\n");
-                    fflush(stdout);
-                    Drive_SetMecanum(-850, 0, 100);
+                    Drive_SetMecanum(-1000, 0, 300);
                     break;
 
                 case TAPE_LOST:
                     if (ThisEvent.EventParam == TAPE_B)
-                        TRANSITION_TO(Reverse, ES_NO_EVENT);
+                        TRANSITION_TO(Right_Reverse, ES_NO_EVENT);
                     break;
 
                 case TAPE_DETECTED:
@@ -71,15 +90,13 @@ ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
                             TRANSITION_TO(Done, ES_NO_EVENT);
                             break;
                         case TAPE_R:
-                            TRANSITION_TO(ArcCCW, ES_NO_EVENT);
+                            TRANSITION_TO(Right_ArcCCW, ES_NO_EVENT);
                             break;
 
                     }
                     break;
 
                 case BUMP_PRESSED:
-                    printf("%d ja\n", ThisEvent.EventParam);
-                    fflush(stdout);
                     if (ThisEvent.EventParam == BUMP_BR || ThisEvent.EventParam == BUMP_BL) {
 
                         PostHSM((ES_Event) {
@@ -90,15 +107,49 @@ ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
             }
             break;
 
-        case ArcCCW:
+        case Left_ArcCCW:
             switch (ThisEvent.EventType) {
                 case ES_ENTRY:
-                    Drive_SetMecanum(-850, 0, -300);
+                    Drive_SetMecanum(-1000, 0, -300);
+                    break;
+
+                case TAPE_LOST:
+                    if (ThisEvent.EventParam == TAPE_B)
+                        TRANSITION_TO(Left_Reverse, ES_NO_EVENT);
+                    break;
+
+                case TAPE_DETECTED:
+                    switch (ThisEvent.EventParam) {
+                        case TAPE_BR:
+                            TRANSITION_TO(Done, ES_NO_EVENT);
+                            break;
+                        case TAPE_L:
+                            TRANSITION_TO(Left_ArcCW, ES_NO_EVENT);
+                            break;
+
+                    }
+                    break;
+
+                case BUMP_PRESSED:
+                    if (ThisEvent.EventParam == BUMP_BR || ThisEvent.EventParam == BUMP_BL) {
+
+                        PostHSM((ES_Event) {
+                            HSM_TRANSITION, 5
+                        });
+                    }
+                    break;
+            }
+            break;
+
+        case Right_ArcCCW:
+            switch (ThisEvent.EventType) {
+                case ES_ENTRY:
+                    Drive_SetMecanum(-1000, 0, -300);
                     break;
 
                 case TAPE_LOST:
                     if (ThisEvent.EventParam == TAPE_R)
-                        TRANSITION_TO(Reverse, ES_NO_EVENT);
+                        TRANSITION_TO(Right_Reverse, ES_NO_EVENT);
                     break;
 
                 case TAPE_DETECTED:
@@ -107,14 +158,12 @@ ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
                             TRANSITION_TO(Done, ES_NO_EVENT);
                             break;
                         case TAPE_B:
-                            TRANSITION_TO(ArcCW, ES_NO_EVENT);
+                            TRANSITION_TO(Right_ArcCW, ES_NO_EVENT);
                             break;
                     }
                     break;
 
                 case BUMP_PRESSED:
-                    printf("%d ja\n", ThisEvent.EventParam);
-                    fflush(stdout);
                     if (ThisEvent.EventParam == BUMP_BR || ThisEvent.EventParam == BUMP_BL) {
 
                         PostHSM((ES_Event) {
@@ -125,19 +174,52 @@ ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
             }
             break;
 
-        case Reverse:
+        case Left_ArcCW:
             switch (ThisEvent.EventType) {
                 case ES_ENTRY:
-                    Drive_SetMecanum(-850, 0, 0);
+                    Drive_SetMecanum(-1000, 0, 300);
+                    break;
+
+                case TAPE_LOST:
+                    if (ThisEvent.EventParam == TAPE_L)
+                        TRANSITION_TO(Left_Reverse, ES_NO_EVENT);
+                    break;
+
+                case TAPE_DETECTED:
+                    switch (ThisEvent.EventParam) {
+                        case TAPE_BR:
+                            TRANSITION_TO(Done, ES_NO_EVENT);
+                            break;
+                        case TAPE_B:
+                            TRANSITION_TO(Left_ArcCCW, ES_NO_EVENT);
+                            break;
+                    }
+                    break;
+
+                case BUMP_PRESSED:
+                    if (ThisEvent.EventParam == BUMP_BR || ThisEvent.EventParam == BUMP_BL) {
+
+                        PostHSM((ES_Event) {
+                            HSM_TRANSITION, 5
+                        });
+                    }
+                    break;
+            }
+            break;
+
+        case Right_Reverse:
+            switch (ThisEvent.EventType) {
+                case ES_ENTRY:
+                    Drive_SetMecanum(-1000, 0, 0);
                     break;
 
                 case TAPE_DETECTED:
                     switch (ThisEvent.EventParam) {
                         case TAPE_B:
-                            TRANSITION_TO(ArcCW, ES_NO_EVENT);
+                            TRANSITION_TO(Right_ArcCW, ES_NO_EVENT);
                             break;
                         case TAPE_R:
-                            TRANSITION_TO(ArcCCW, ES_NO_EVENT);
+                            TRANSITION_TO(Right_ArcCCW, ES_NO_EVENT);
                             break;
                         case TAPE_BL:
                             TRANSITION_TO(Done, ES_NO_EVENT);
@@ -146,8 +228,37 @@ ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
                     break;
 
                 case BUMP_PRESSED:
-                    printf("%d ja\n", ThisEvent.EventParam);
-                    fflush(stdout);
+                    if (ThisEvent.EventParam == BUMP_BR || ThisEvent.EventParam == BUMP_BL) {
+
+                        PostHSM((ES_Event) {
+                            HSM_TRANSITION, 5
+                        });
+                    }
+                    break;
+            }
+            break;
+
+        case Left_Reverse:
+            switch (ThisEvent.EventType) {
+                case ES_ENTRY:
+                    Drive_SetMecanum(-1000, 0, 50);
+                    break;
+
+                case TAPE_DETECTED:
+                    switch (ThisEvent.EventParam) {
+                        case TAPE_B:
+                            TRANSITION_TO(Left_ArcCCW, ES_NO_EVENT);
+                            break;
+                        case TAPE_L:
+                            TRANSITION_TO(Left_ArcCW, ES_NO_EVENT);
+                            break;
+                        case TAPE_BR:
+                            TRANSITION_TO(Done, ES_NO_EVENT);
+                            break;
+                    }
+                    break;
+
+                case BUMP_PRESSED:
                     if (ThisEvent.EventParam == BUMP_BR || ThisEvent.EventParam == BUMP_BL) {
 
                         PostHSM((ES_Event) {
@@ -176,7 +287,6 @@ ES_Event RunSHSM_FollowRightWall(ES_Event ThisEvent) {
         RunSHSM_FollowRightWall(ENTRY_EVENT);
     }
 
-    ES_Tail(); // trace call stack end
     return ThisEvent;
 }
 

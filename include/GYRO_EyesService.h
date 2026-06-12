@@ -13,8 +13,6 @@
 #include <stdio.h>
 #include <math.h>
 
-#define PRINT_OUTPUT
-
 #define EYE_SAMPLE_US 120
 static uint8_t MyPriority;
 
@@ -24,6 +22,6 @@ uint8_t PostGyrosEyes(ES_Event ThisEvent);
 
 ES_Event RunGyrosEyes(ES_Event ThisEvent);
 
-void SampleADCPins();
+//void SampleADCPins();
 
 #endif

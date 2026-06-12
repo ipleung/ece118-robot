@@ -18,6 +18,8 @@
  *     !L && !M && R -> hard crab left
  *     else          -> nudge forward
  *
+ * 
+ * 
  * AngleLock:
  *     L && M && R   -> DONE (FRONT_CORRECTION_DONE)
  *     !M            -> back to VectorCorrection
@@ -46,6 +48,9 @@ static const char *StateNames[] = {
 static SHSM_State_t CurrentState = InitPSubState;
 
 ES_Event RunSHSM_AlignFrontWall(ES_Event ThisEvent) {
+    PRINT_TRACE();
+
+
     uint8_t makeTransition = FALSE;
     SHSM_State_t nextState;
 
@@ -62,7 +67,7 @@ ES_Event RunSHSM_AlignFrontWall(ES_Event ThisEvent) {
             switch (ThisEvent.EventType) {
                 case ES_ENTRY:
                     Drive_SetMecanum(-850, 0, 0);
-                    ES_Timer_InitTimer(MAIN_TIMER, 9000);
+                    ES_Timer_InitTimer(MAIN_TIMER, 900);
                     ThisEvent.EventType = ES_NO_EVENT;
                     break;
                 case ES_TIMEOUT:
@@ -95,7 +100,7 @@ ES_Event RunSHSM_AlignFrontWall(ES_Event ThisEvent) {
                                 TRANSITION_TO(Done, ES_NO_EVENT);
                                 break;
                             }
-                            Drive_SetMecanum(-200, 0, -800);
+                            Drive_SetMecanum(-200, 0, -650);
                             break;
                         case TAPE_FR:
                             printf(
@@ -106,7 +111,7 @@ ES_Event RunSHSM_AlignFrontWall(ES_Event ThisEvent) {
                                 TRANSITION_TO(Done, ES_NO_EVENT);
                                 break;
                             }
-                            Drive_SetMecanum(-200, 0, 800);
+                            Drive_SetMecanum(-200, 0, 650);
                             break;
                     }
                     ThisEvent.EventType = ES_NO_EVENT;
@@ -115,7 +120,7 @@ ES_Event RunSHSM_AlignFrontWall(ES_Event ThisEvent) {
                     switch (ThisEvent.EventParam) {
                         case TAPE_FL:
                         case TAPE_FR:
-                            Drive_SetMecanum(850, 0, 0);
+                            Drive_SetMecanum(800, 0, 0);
                             break;
                     }
                     break;
